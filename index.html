@@ -335,12 +335,29 @@ tr.bc-on td{background:var(--brand-tint)}tr.bc-tot td{font-weight:700;background
       <label for="lg_phone" style="font-size:12.5px;color:#374151;font-weight:600">Mobile number</label>
       <div style="display:flex;align-items:center;gap:8px;background:#f3f4f6;border-radius:11px;padding:0 12px;margin:6px 0 13px"><i class="ti ti-phone" style="color:#9ca3af"></i><input id="lg_phone" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile" style="flex:1;border:none;outline:none;background:transparent;padding:12px 0;font-size:14.5px" onkeydown="if(event.key==='Enter')doLogin()"></div>
       <label for="lg_pwd" style="font-size:12.5px;color:#374151;font-weight:600">Password</label>
-      <div style="display:flex;align-items:center;gap:8px;background:#f3f4f6;border-radius:11px;padding:0 12px;margin:6px 0 5px"><i class="ti ti-lock" style="color:#9ca3af"></i><input id="lg_pwd" type="password" autocomplete="current-password" placeholder="last 4 digits" style="flex:1;border:none;outline:none;background:transparent;padding:12px 0;font-size:14.5px" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" id="lg_show" onclick="lgToggle()" aria-label="Show password" style="background:none;border:none;color:#6b7280;cursor:pointer;padding:4px;display:flex;align-items:center"><i id="lg_show_ic" class="ti ti-eye" style="font-size:19px"></i></button></div>
+      <div style="display:flex;align-items:center;gap:8px;background:#f3f4f6;border-radius:11px;padding:0 12px;margin:6px 0 5px"><i class="ti ti-lock" style="color:#9ca3af"></i><input id="lg_pwd" type="password" autocomplete="current-password" placeholder="Your password" style="flex:1;border:none;outline:none;background:transparent;padding:12px 0;font-size:14.5px" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" id="lg_show" onclick="lgToggle()" aria-label="Show password" style="background:none;border:none;color:#6b7280;cursor:pointer;padding:4px;display:flex;align-items:center"><i id="lg_show_ic" class="ti ti-eye" style="font-size:19px"></i></button></div>
       <div style="margin-bottom:13px"></div>
       <div id="lg_err" style="color:#b91c1c;font-size:13px;min-height:18px;margin:0 0 6px"></div>
       <button id="lg_btn" onclick="doLogin()" style="width:100%;padding:13px;background:#ffc700;color:#3a2e00;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer">Log in</button>
       <div style="text-align:center;font-size:11.5px;color:#6b7280;margin-top:14px;line-height:1.5">Forgot password? Ask your Team Leader.</div>
     </div>
+  </div>
+</div>
+
+<!-- v9.28: shown when the signed-in person is still on a default password -->
+<div id="npOverlay" role="dialog" aria-modal="true" aria-labelledby="np_h" style="position:fixed;inset:0;background:#2a2200;display:none;align-items:center;justify-content:center;z-index:99998;padding:20px;overflow:auto">
+  <div style="background:#fff;border-radius:18px;max-width:340px;width:100%;padding:22px;box-shadow:0 14px 44px rgba(0,0,0,.3)">
+    <div id="np_h" style="font-weight:800;font-size:18px;color:#3a2e00">Set your own password<br><span style="font-size:16px">તમારો નવો પાસવર્ડ બનાવો</span></div>
+    <div style="font-size:13px;color:#374151;margin:8px 0 14px;line-height:1.5">Your current password is easy to guess. Choose a new one and remember it.<br>તમારો હાલનો પાસવર્ડ સહેલો છે. નવો પાસવર્ડ બનાવો અને યાદ રાખો.</div>
+    <label for="np_1" style="font-size:12.5px;color:#374151;font-weight:600">New password / નવો પાસવર્ડ</label>
+    <input id="np_1" type="password" autocomplete="new-password" placeholder="At least 6 characters" style="width:100%;box-sizing:border-box;border:none;background:#f3f4f6;border-radius:11px;padding:12px;margin:6px 0 13px;font-size:16px">
+    <label for="np_2" style="font-size:12.5px;color:#374151;font-weight:600">Type it again / ફરી લખો</label>
+    <input id="np_2" type="password" autocomplete="new-password" style="width:100%;box-sizing:border-box;border:none;background:#f3f4f6;border-radius:11px;padding:12px;margin:6px 0 8px;font-size:16px" onkeydown="if(event.key==='Enter')npSave()">
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;color:#374151;margin:0;padding:6px 0"><input type="checkbox" id="np_show" style="width:18px;height:18px;margin:0;flex:none" onchange="npShow(this.checked)"> Show password / પાસવર્ડ બતાવો</label>
+    <div id="np_err" role="alert" style="color:#b91c1c;font-size:13px;min-height:18px;margin:4px 0 8px"></div>
+    <button id="np_btn" onclick="npSave()" style="width:100%;padding:13px;background:#ffc700;color:#3a2e00;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer">Save / સાચવો</button>
+    <button id="np_later" onclick="npHide()" style="display:none;width:100%;padding:11px;background:none;border:none;color:#374151;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:4px">No internet: continue for now / હમણાં આગળ વધો</button>
+    <button onclick="logout()" style="width:100%;padding:11px;background:none;border:none;color:#6b7280;font-size:13px;cursor:pointer">Log out / લોગ આઉટ</button>
   </div>
 </div>
 
@@ -352,7 +369,7 @@ tr.bc-on td{background:var(--brand-tint)}tr.bc-tot td{font-weight:700;background
 <script>
 /* ===================== DATA ===================== */
 const KEY='krsf_md_v3';
-const APP_VERSION='9.27'; /* v9.27 - bridge course report: compare any two months or tests, every number says which months and how many schools; month-by-month chart; one rule for On track / Needs attention; uploads keep every test column and each school's teacher link, and ask before a cluster head's schools move to another NGO. */ /* v9.26 - bridge course: progress runs to each school's latest figure (Mid September where September End is not in yet); each upload keeps its column names, the school page shows all three figures by name, and the report says how many schools have the last period. */ /* v9.25 - Punch In / Punch Out removed everywhere (Guru does not use it), and with it GPS capture; old diaries keep their punch times and locations. The PM Overview no longer shows the Team breakdown and Insights cards (Guru does not use them). */ /* v9.24 - toasts sit above the phone bottom bar instead of behind it. */ /* v9.23 - ready for 1,000 people: screens built from indexes instead of re-scanning every diary per teacher; Firebase reads cut about fifteen-fold (only what changed is fetched between daily passes); a leader's phone now gets the full history of every teacher in view, including teachers moved to them; the PM's phone overflows into IndexedDB instead of silently dropping diaries; unsent diaries are re-sent on every open; the Firebase library is kept for offline use. */ /* v9.17 - some failures mean stop, not try harder. The prefix walk added in 9.16 had a flaw found on its first real use: when there is no login for that number at all, no password can ever work, yet the walk tried every prefix and then put a password box in front of the PM - so the message that would have named the real problem was never reached, which is the least useful thing that could have happened. muPwHopeless now names the codes where another attempt is pointless - no account, a malformed address, a disabled account, sign-in not allowed, or Firebase having locked the account after too many tries - and any of them stops at once and says what is wrong. A plain wrong password still walks every prefix and then asks, once. 1,776 checks; 5 new mutations caught, including one that puts the flaw straight back. */
+const APP_VERSION='9.28'; /* v9.28 - anyone still on the default password must choose their own; the login screen no longer hints at the default. */ /* v9.27 - bridge course report: compare any two months or tests, every number says which months and how many schools; month-by-month chart; one rule for On track / Needs attention; uploads keep every test column and each school's teacher link, and ask before a cluster head's schools move to another NGO. */ /* v9.26 - bridge course: progress runs to each school's latest figure (Mid September where September End is not in yet); each upload keeps its column names, the school page shows all three figures by name, and the report says how many schools have the last period. */ /* v9.25 - Punch In / Punch Out removed everywhere (Guru does not use it), and with it GPS capture; old diaries keep their punch times and locations. The PM Overview no longer shows the Team breakdown and Insights cards (Guru does not use them). */ /* v9.24 - toasts sit above the phone bottom bar instead of behind it. */ /* v9.23 - ready for 1,000 people: screens built from indexes instead of re-scanning every diary per teacher; Firebase reads cut about fifteen-fold (only what changed is fetched between daily passes); a leader's phone now gets the full history of every teacher in view, including teachers moved to them; the PM's phone overflows into IndexedDB instead of silently dropping diaries; unsent diaries are re-sent on every open; the Firebase library is kept for offline use. */ /* v9.17 - some failures mean stop, not try harder. The prefix walk added in 9.16 had a flaw found on its first real use: when there is no login for that number at all, no password can ever work, yet the walk tried every prefix and then put a password box in front of the PM - so the message that would have named the real problem was never reached, which is the least useful thing that could have happened. muPwHopeless now names the codes where another attempt is pointless - no account, a malformed address, a disabled account, sign-in not allowed, or Firebase having locked the account after too many tries - and any of them stops at once and says what is wrong. A plain wrong password still walks every prefix and then asks, once. 1,776 checks; 5 new mutations caught, including one that puts the flaw straight back. */
 // ===== PASTE YOUR FIREBASE CONFIG BELOW (from Firebase console > Project settings > Web app) =====
 const firebaseConfig = { apiKey:"AIzaSyCkO3m-iI6qPyWkzY04tJlohtUymKXMJZM", authDomain:"krsf-field-app.firebaseapp.com", projectId:"krsf-field-app", storageBucket:"krsf-field-app.firebasestorage.app", messagingSenderId:"16919907999", appId:"1:16919907999:web:87ea4d8be972782d345caa" };
 // =================================================================================================
@@ -965,7 +982,60 @@ function doLogin(){const ph=(document.getElementById('lg_phone').value||'').trim
   err.textContent=T('Signing in…','સાઇન ઇન થઈ રહ્યું…');if(btn){btn.disabled=true;btn.style.opacity='.6';}
   /* 4 digits = default scheme (krsf+last4); anything else = a custom password set by the PM, sent verbatim */
   var full=(/^[0-9]{4}$/.test(pw))?(PWD_PREFIX+pw):pw;
-  AUTH.signInWithEmailAndPassword(ph+AUTH_DOMAIN, full).catch(function(e){err.textContent=T('Wrong mobile number or password.','ખોટો મોબાઇલ નંબર અથવા પાસવર્ડ.');if(btn){btn.disabled=false;btn.style.opacity='';}});}
+  LG_DEF=pwIsDefault(ph,full);
+  AUTH.signInWithEmailAndPassword(ph+AUTH_DOMAIN, full).catch(function(e){LG_DEF=null;err.textContent=T('Wrong mobile number or password.','ખોટો મોબાઇલ નંબર અથવા પાસવર્ડ.');if(btn){btn.disabled=false;btn.style.opacity='';}});}
+/* ---- v9.28: nobody stays on a default password ----
+   The default is worked out from the mobile number, so anybody who knows the number can sign in.
+   LG_DEF: true/false = they have just typed a default / their own password; null = this phone was
+   already signed in, so nothing was typed. In that case it is checked once per person per phone,
+   by re-confirming their own sign-in with the known defaults. No password is stored or sent
+   anywhere except Firebase Auth. */
+var LG_DEF=null,NP_ID=null;
+function pwIsDefault(phone,pw){return muGuessPasswords(phone).indexOf(pw)>=0;}
+function pwOkKey(id){return 'krsf_pw_ok_'+id;}
+function pwMarkOk(id){try{localStorage.setItem(pwOkKey(id),'1');}catch(_e){}}
+function pwCheck(usr,fbUser){
+  var typed=LG_DEF;LG_DEF=null;
+  if(typed===true){npOpen(usr.id);return;}
+  if(typed===false){pwMarkOk(usr.id);return;}
+  try{if(localStorage.getItem(pwOkKey(usr.id)))return;}catch(_e){return;}
+  if(navigator.onLine===false||!fbUser||!fbUser.email||!fetchDue('pwcheck_'+usr.id,86400000))return;
+  fetchStamp('pwcheck_'+usr.id);
+  var list=muGuessPasswords(usr.phone);
+  (function next(){
+    if(!list.length){pwMarkOk(usr.id);return;}
+    fbUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbUser.email,list.shift()))
+      .then(function(){if(CUR===usr.id)npOpen(usr.id);},function(e){
+        var c=e&&e.code;
+        if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')next();
+        /* no signal, or Firebase asking us to slow down: leave it and look again another day */
+      });})();}
+function npOpen(id){NP_ID=id;['np_1','np_2'].forEach(function(k){document.getElementById(k).value='';});
+  document.getElementById('np_show').checked=false;npShow(false);npBusy(false);
+  document.getElementById('np_err').textContent='';document.getElementById('np_later').style.display='none';
+  document.getElementById('npOverlay').style.display='flex';document.getElementById('np_1').focus();}
+function npHide(){NP_ID=null;var o=document.getElementById('npOverlay');if(!o)return;o.style.display='none';document.getElementById('np_1').value='';document.getElementById('np_2').value='';}
+function npShow(on){['np_1','np_2'].forEach(function(k){document.getElementById(k).type=on?'text':'password';});}
+function npBusy(on){var b=document.getElementById('np_btn');b.disabled=on;b.style.opacity=on?'.6':'';}
+function npProblem(phone,a,b){
+  var last4=String(phone||'').slice(-4);
+  if(a.length<6)return 'At least 6 characters / ઓછામાં ઓછા 6 અક્ષર';
+  if(a!==a.trim())return 'No space at the start or end / શરૂઆત કે અંતમાં જગ્યા ન રાખો';
+  if(last4&&a.indexOf(last4)>=0)return 'Do not use your mobile number / મોબાઇલ નંબર ન વાપરો';
+  if(/^(.)\1+$/.test(a)||'01234567890'.indexOf(a)>=0||'09876543210'.indexOf(a)>=0||/^(password|pragati|krsf)\d*$/i.test(a))return 'Too easy to guess / બહુ સહેલો છે';
+  if(a!==b)return 'The two passwords do not match / બંને પાસવર્ડ સરખા નથી';
+  return '';}
+function npSave(){
+  var usr=u(NP_ID),fu=AUTH&&AUTH.currentUser,err=document.getElementById('np_err');
+  if(!usr||!fu)return;
+  var a=document.getElementById('np_1').value,p=npProblem(usr.phone,a,document.getElementById('np_2').value);
+  if(p){err.textContent=p;return;}
+  err.textContent='';npBusy(true);
+  fu.updatePassword(a).then(function(){pwMarkOk(usr.id);npHide();toast('Password changed ✓ / પાસવર્ડ બદલાયો');},function(e){
+    npBusy(false);var c=e&&e.code;
+    if(c==='auth/network-request-failed'){err.textContent='No internet. Not changed yet. / ઇન્ટરનેટ નથી. હજુ બદલાયો નથી.';document.getElementById('np_later').style.display='block';}
+    else if(c==='auth/requires-recent-login')err.textContent='Please log out, log in again and retry. / લોગ આઉટ કરી ફરી લોગિન કરો.';
+    else err.textContent='Not changed. Please try again. / બદલાયો નથી. ફરી પ્રયાસ કરો. '+(c||'');});}
 function startSession(id){CUR=id;signerAdd(id);try{localStorage.setItem('krsf_last_uid',String(id));}catch(_e){}try{if(HEAVY_OK&&pruneOld()>0)save();}catch(_e){}BRIDGE_REVIEW=null;BRIDGE_SEL=null;BRIDGE_LINK=null;const r=u(id).role;LANG='en';document.body.classList.remove('gu');document.body.classList.remove('as');SEL=r==='PM'?'overview':r==='Teacher'?'home':'diary';SELDATE=null;SETUP_TT=null;buildUserSel();const el=document.getElementById('identName');if(el){const us=u(CUR);el.textContent=us?us.name:'';}renderAll();if(FS){
   /* A phone that has never had the staff list must get it BEFORE the loaders that work out
      whose diaries, tasks and timetables to fetch - otherwise they fetch only this person's own. */
@@ -975,7 +1045,7 @@ function startSession(id){CUR=id;signerAdd(id);try{localStorage.setItem('krsf_la
 /* Loaders finish one after another; each used to redraw the whole screen. One redraw after
    the last of a burst shows the same thing without redrawing a 1,000-person dashboard eight times. */
 var _RS=0;function renderSoon(){if(_RS)return;_RS=1;setTimeout(function(){_RS=0;renderAll();},0);}
-function logout(){try{localStorage.removeItem('krsf_last_uid');}catch(_e){}if(AUTH)AUTH.signOut();CUR=null;BRIDGE_REVIEW=null;BRIDGE_SEL=null;BRIDGE_LINK=null;showLogin();}
+function logout(){npHide();LG_DEF=null;try{localStorage.removeItem('krsf_last_uid');}catch(_e){}if(AUTH)AUTH.signOut();CUR=null;BRIDGE_REVIEW=null;BRIDGE_SEL=null;BRIDGE_LINK=null;showLogin();}
 var TEACH_BACK='teachers';
 function selectItem(k,extra){if(DIRTY&&SEL!==k&&!confirm(T('You have unsaved changes. Leave without saving?','સાચવ્યા વગરના ફેરફાર છે. સાચવ્યા વગર જવું?')))return;DIRTY=false;SETUP_TT=null;if(u(k)&&u(k).role==='Teacher'&&!(u(SEL)&&u(SEL).role==='Teacher'))TEACH_BACK=SEL||'teachers';if(k==='reports'&&SEL!=='reports'){REPORT_LEVEL=null;REPORT_ID=null;if(scopeIsTL())REPORT_MODE='bridge';}SEL=k;if(k==='teacherLogs'&&extra)SELTEACHER=extra;if(k==='tlLogs'&&extra)SELTL=extra;document.getElementById('detail').scrollTop=0;renderAll();}
 
@@ -4320,7 +4390,7 @@ function saveTask(){const text=document.getElementById('m_text').value.trim();co
     AUTH.onAuthStateChanged(async function(user){
       try{await DB_READY;}catch(_e){}
       if(user){var ph=(user.email||'').split('@')[0];var usr=DB.users.find(function(x){return x.phone===ph;});if(!usr&&FS){try{var _q=await FS.collection('appusers').where('phone','==',ph).get();if(!_q.empty){usr=_q.docs[0].data();if(!DB.users.find(function(z){return z.id===usr.id;}))DB.users.push(usr);save();}}catch(_e){}}
-        if(usr){if(usr.active===false){AUTH.signOut();showLogin();try{toast(T('Account deactivated — contact your manager','એકાઉન્ટ બંધ છે — મેનેજરનો સંપર્ક કરો'));}catch(_e){}return;}sessionStorage.removeItem('krsf_upd');var o=document.getElementById('loginOverlay');if(o)o.style.display='none';startSession(usr.id);}
+        if(usr){if(usr.active===false){AUTH.signOut();showLogin();try{toast(T('Account deactivated — contact your manager','એકાઉન્ટ બંધ છે — મેનેજરનો સંપર્ક કરો'));}catch(_e){}return;}sessionStorage.removeItem('krsf_upd');var o=document.getElementById('loginOverlay');if(o)o.style.display='none';startSession(usr.id);pwCheck(usr,user);}
         else{if(!sessionStorage.getItem('krsf_upd')){sessionStorage.setItem('krsf_upd','1');location.replace(location.pathname+'?u='+Date.now());return;}sessionStorage.removeItem('krsf_upd');AUTH.signOut();showLogin();try{toast(T('Account not recognised yet — app updated. Please try logging in again.','એકાઉન્ટ મળ્યું નથી — એપ અપડેટ થઈ. ફરી લોગિન કરો.'));}catch(_e){}}}
       else{showLogin();}
     });
