@@ -301,6 +301,11 @@ tr.bc-on td{background:var(--brand-tint)}tr.bc-tot td{font-weight:700;background
 </div>
 <div id="notifPanel" style="display:none;position:fixed;top:58px;right:14px;width:330px;max-height:65vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.2);z-index:9000"></div>
 
+<!-- v10.0: shown while a diary written on this phone has not been confirmed by the server -->
+<div id="nsBar" role="status" style="display:none;background:#fff4e0;border-bottom:1px solid #e0b066;color:#7a3e06;padding:9px 16px;align-items:center;gap:10px;font-size:13px;line-height:1.4">
+  <i class="ti ti-alert-triangle" style="font-size:18px;flex:none"></i><div id="nsTxt" style="flex:1;min-width:0"></div>
+  <button onclick="pendSend()" style="flex:none;background:#b45309;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer">Send now<br>હમણાં મોકલો</button>
+</div>
 <div id="shell">
   <aside id="master"></aside>
   <main id="detail"></main>
@@ -369,7 +374,7 @@ tr.bc-on td{background:var(--brand-tint)}tr.bc-tot td{font-weight:700;background
 <script>
 /* ===================== DATA ===================== */
 const KEY='krsf_md_v3';
-const APP_VERSION='9.28'; /* v9.28 - anyone still on the default password must choose their own; the login screen no longer hints at the default. */ /* v9.27 - bridge course report: compare any two months or tests, every number says which months and how many schools; month-by-month chart; one rule for On track / Needs attention; uploads keep every test column and each school's teacher link, and ask before a cluster head's schools move to another NGO. */ /* v9.26 - bridge course: progress runs to each school's latest figure (Mid September where September End is not in yet); each upload keeps its column names, the school page shows all three figures by name, and the report says how many schools have the last period. */ /* v9.25 - Punch In / Punch Out removed everywhere (Guru does not use it), and with it GPS capture; old diaries keep their punch times and locations. The PM Overview no longer shows the Team breakdown and Insights cards (Guru does not use them). */ /* v9.24 - toasts sit above the phone bottom bar instead of behind it. */ /* v9.23 - ready for 1,000 people: screens built from indexes instead of re-scanning every diary per teacher; Firebase reads cut about fifteen-fold (only what changed is fetched between daily passes); a leader's phone now gets the full history of every teacher in view, including teachers moved to them; the PM's phone overflows into IndexedDB instead of silently dropping diaries; unsent diaries are re-sent on every open; the Firebase library is kept for offline use. */ /* v9.17 - some failures mean stop, not try harder. The prefix walk added in 9.16 had a flaw found on its first real use: when there is no login for that number at all, no password can ever work, yet the walk tried every prefix and then put a password box in front of the PM - so the message that would have named the real problem was never reached, which is the least useful thing that could have happened. muPwHopeless now names the codes where another attempt is pointless - no account, a malformed address, a disabled account, sign-in not allowed, or Firebase having locked the account after too many tries - and any of them stops at once and says what is wrong. A plain wrong password still walks every prefix and then asks, once. 1,776 checks; 5 new mutations caught, including one that puts the flaw straight back. */
+const APP_VERSION='10.0'; /* v10.0 - diaries filled in late now reach everybody who should see them; a diary the server has not confirmed says so on the writer's phone; a background refresh no longer clears a half-typed screen. */ /* v9.28 - anyone still on the default password must choose their own; the login screen no longer hints at the default. */ /* v9.27 - bridge course report: compare any two months or tests, every number says which months and how many schools; month-by-month chart; one rule for On track / Needs attention; uploads keep every test column and each school's teacher link, and ask before a cluster head's schools move to another NGO. */ /* v9.26 - bridge course: progress runs to each school's latest figure (Mid September where September End is not in yet); each upload keeps its column names, the school page shows all three figures by name, and the report says how many schools have the last period. */ /* v9.25 - Punch In / Punch Out removed everywhere (Guru does not use it), and with it GPS capture; old diaries keep their punch times and locations. The PM Overview no longer shows the Team breakdown and Insights cards (Guru does not use them). */ /* v9.24 - toasts sit above the phone bottom bar instead of behind it. */ /* v9.23 - ready for 1,000 people: screens built from indexes instead of re-scanning every diary per teacher; Firebase reads cut about fifteen-fold (only what changed is fetched between daily passes); a leader's phone now gets the full history of every teacher in view, including teachers moved to them; the PM's phone overflows into IndexedDB instead of silently dropping diaries; unsent diaries are re-sent on every open; the Firebase library is kept for offline use. */ /* v9.17 - some failures mean stop, not try harder. The prefix walk added in 9.16 had a flaw found on its first real use: when there is no login for that number at all, no password can ever work, yet the walk tried every prefix and then put a password box in front of the PM - so the message that would have named the real problem was never reached, which is the least useful thing that could have happened. muPwHopeless now names the codes where another attempt is pointless - no account, a malformed address, a disabled account, sign-in not allowed, or Firebase having locked the account after too many tries - and any of them stops at once and says what is wrong. A plain wrong password still walks every prefix and then asks, once. 1,776 checks; 5 new mutations caught, including one that puts the flaw straight back. */
 // ===== PASTE YOUR FIREBASE CONFIG BELOW (from Firebase console > Project settings > Web app) =====
 const firebaseConfig = { apiKey:"AIzaSyCkO3m-iI6qPyWkzY04tJlohtUymKXMJZM", authDomain:"krsf-field-app.firebaseapp.com", projectId:"krsf-field-app", storageBucket:"krsf-field-app.firebasestorage.app", messagingSenderId:"16919907999", appId:"1:16919907999:web:87ea4d8be972782d345caa" };
 // =================================================================================================
@@ -435,7 +440,18 @@ var LOG_PEND=null;
 function logPendGet(){if(LOG_PEND)return LOG_PEND;try{LOG_PEND=JSON.parse(localStorage.getItem('krsf_log_pend')||'{}')||{};}catch(e){LOG_PEND={};}return LOG_PEND;}
 function logPendSave(){try{localStorage.setItem('krsf_log_pend',JSON.stringify(LOG_PEND||{}));}catch(e){}}
 function logPendAdd(e){if(!e||!e.id)return;logPendGet()[e.id]=e.updatedAt||0;logPendSave();}
-function logPendWatch(e,p){var id=e.id,upd=e.updatedAt||0;if(p&&p.then)p.then(function(){var m=logPendGet();if(m[id]===upd){delete m[id];logPendSave();}},function(){});}
+function logPendWatch(e,p){var id=e.id,upd=e.updatedAt||0;if(p&&p.then)p.then(function(){var m=logPendGet();if(m[id]===upd){delete m[id];logPendSave();pendUI();if(PEND_SAY===id){PEND_SAY=null;toast('Diary sent ✓ / ડાયરી મોકલાઈ ✓');}}},function(){pendUI();});}
+/* v10.0 - "saved" used to be said the moment a diary was on the phone, whether or not it had
+   left it. These say which of this person's own diaries the server has not confirmed. They
+   touch only the bar and the small labels, never the screen, so nothing being typed is lost. */
+var PEND_SAY=null;
+function pendMine(){if(!CUR||!FS)return [];var m=logPendGet();return entriesFor(CUR).filter(function(e){return Object.prototype.hasOwnProperty.call(m,e.id);});}
+function pendChip(id){return '<span class="ns-chip" data-ns="'+escA(id)+'" style="display:none;background:#fff4e0;color:#7a3e06;border:1px solid #e0b066;border-radius:7px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap">Not sent yet / હજુ મોકલાઈ નથી</span>';}
+function pendUI(){var b=document.getElementById('nsBar');if(!b)return;var l=pendMine(),n=l.length,ids={};l.forEach(function(e){ids[e.id]=1;});
+  b.style.display=n?'flex':'none';
+  if(n)document.getElementById('nsTxt').innerHTML='<b>'+(n===1?'1 diary not sent yet.':n+' diaries not sent yet.')+'</b> Keep Pragati open with internet on.<br><b>'+n+' ડાયરી હજુ મોકલાઈ નથી.</b> ઇન્ટરનેટ ચાલુ રાખી એપ ખુલ્લી રાખો.';
+  document.querySelectorAll('.ns-chip').forEach(function(c){c.style.display=ids[c.getAttribute('data-ns')]?'inline-block':'none';});}
+function pendSend(){if(navigator.onLine===false){toast('No internet / ઇન્ટરનેટ નથી');return;}toast('Sending… / મોકલાય છે…');logRepush();}
 function logRepush(){if(!FS||!CUR)return;var m=logPendGet(),mine=entriesFor(CUR),changed=false;
   /* A first run after an older build: that build rewrote the last week on reconnect, so the
      last week is what might still be unsent. Queued once per person per phone. */
@@ -454,15 +470,26 @@ function pushLog(e){ try{ e.updatedAt=Date.now(); }catch(_e){} logPendAdd(e); sa
        leader or teacher, today's and yesterday's diaries by id.
    A day pass that cannot reach the server moves nothing, so the next one reaches back as far
    as it needs to. */
+/* v10.0 - "a diary older than three days cannot change" holds for teachers, whose diary locks.
+   A team leader can fill in any past date, and anybody's phone can sit offline for a week, so
+   a day pass that looked back three days and then moved its cursor on lost those for good, and
+   the Sync button only repeated the same three days. Now:
+     - the PM's day pass also asks for everything CHANGED since the last pass, whatever its date;
+     - a leader's day pass looks back 14 days;
+     - once a week everybody but a teacher re-reads the whole 60 days, which also catches a diary
+       whose phone clock was wrong or that was sent long after it was written. The Sync button
+       brings that forward, at most once in 12 hours: it is the costly one. */
 async function loadSharedLogs(force){ if(!FS)return;
   var hasCur=!!logsCursorGet(),dayDue=!hasCur||fetchDue('logs_day',864e5,force),nowDue=fetchDue('logs',9e5,force);
   var ids=logIdsForRole(),started=Date.now(),remote,srv,dayRan=false;
+  var _lr=u(CUR),full=hasCur&&!!_lr&&_lr.role!=='Teacher'&&fetchDue('logs_full',force?432e5:6048e5);
   try{
     if(ids===null){
-      if(!dayDue&&!nowDue)return;
-      var runDay=async function(){var s=await FS.collection('logs').where('date','>=',logsFromDate(!hasCur)).get();dayRan=true;return {r:s.docs.map(function(d){return d.data();}),srv:fromServer(s)};};
+      if(!dayDue&&!nowDue&&!full)return;
+      var runDay=async function(){var s=await FS.collection('logs').where('date','>=',logsFromDate(!hasCur||full)).get();dayRan=true;return {r:s.docs.map(function(d){return d.data();}),srv:fromServer(s)};};
       var got;
-      if(dayDue||!logsUpdGet())got=await runDay();
+      if(full||dayDue||!logsUpdGet()){got=await runDay();
+        if(!full&&logsUpdGet()){var s2=await FS.collection('logs').where('updatedAt','>',logsUpdGet()-72e5).get();got={r:got.r.concat(s2.docs.map(function(d){return d.data();})),srv:got.srv&&fromServer(s2)};}}
       else{try{var s1=await FS.collection('logs').where('updatedAt','>',logsUpdGet()-72e5).get();got={r:s1.docs.map(function(d){return d.data();}),srv:fromServer(s1)};}
         catch(e1){console.warn('logs delta failed, reading the day window',e1);got=await runDay();}}
       remote=got.r;srv=got.srv;
@@ -470,7 +497,7 @@ async function loadSharedLogs(force){ if(!FS)return;
       var have=logsHaveGet(),fresh=ids.filter(function(id){return !have[id];}),known=ids.filter(function(id){return !!have[id];});
       remote=[];srv=true;var did=false;
       if(fresh.length){var r0=await fetchLogsFor(fresh,logsFromDate(true));remote=remote.concat(r0);did=true;if(r0._srv)fresh.forEach(function(id){have[id]=1;});else srv=false;}
-      if(known.length&&dayDue){var r1=await fetchLogsFor(known,logsFromDate(false));remote=remote.concat(r1);did=true;dayRan=true;if(!r1._srv)srv=false;}
+      if(known.length&&(dayDue||full)){var _win=logsFromDate(true),_from=addDays(logsFromDate(false),(_lr&&_lr.role==='Teacher')?0:-11);var r1=await fetchLogsFor(known,(full||_from<_win)?_win:_from);remote=remote.concat(r1);did=true;dayRan=true;if(!r1._srv)srv=false;}
       else if(known.length&&nowDue){
         /* A teacher's diaries are written from their own phone. The one thing worth asking the
            server during the day is whether today's was already written on ANOTHER phone, so
@@ -482,7 +509,7 @@ async function loadSharedLogs(force){ if(!FS)return;
       if(!known.length&&!hasCur)dayRan=true;
     }
     mergeLogs(remote);
-    if(srv){fetchStamp('logs');if(ids===null)logsUpdSet(started);if(dayRan){logsCursorSet(realToday());fetchStamp('logs_day');}}
+    if(srv){fetchStamp('logs');if(ids===null)logsUpdSet(started);if(dayRan){logsCursorSet(realToday());fetchStamp('logs_day');}if(full||!hasCur)fetchStamp('logs_full');}
     save(); renderSoon();
   }catch(err){quotaWarn(err);console.warn('loadSharedLogs',err);} }
 function pushTask(t){ if(!FS)return; try{ t.updatedAt=Date.now(); syncTrack(FS.collection('tasks').doc(String(t.id)).set(t,{merge:true})); }catch(err){SYNC.err++;updateSyncUI();console.warn('pushTask',err);} }
@@ -722,7 +749,7 @@ var BIG=false;try{BIG=localStorage.getItem(BIG_KEY)==='1';}catch(_e){}
 var HEAVY_OK=!BIG,HEAVY_WANT=false,HEAVY_T=0,HEAVY_SIG='';
 var _idb=null;
 var DB_READY=Promise.resolve();
-var HEAVY_KEYS=/^krsf_(logs_synced_through|logs_have|logs_upd|ttl_logs|ttl_logs_day|upd_marks|full_marks|ttl_marks|upd_bridgeMarks|full_bridgeMarks|ttl_bridgeMarks)$/;
+var HEAVY_KEYS=/^krsf_(logs_synced_through|logs_have|logs_upd|ttl_logs|ttl_logs_day|ttl_logs_full|upd_marks|full_marks|ttl_marks|upd_bridgeMarks|full_bridgeMarks|ttl_bridgeMarks)$/;
 let DB=JSON.parse(localStorage.getItem(KEY)||'null');
 heavyLoad();
 if(!DB||!DB.seeded){DB=seed();save();}
@@ -927,7 +954,7 @@ function switchUser(){CUR=document.getElementById('userSel').value;const r=u(CUR
    next tap is always seen. Outside a draw nothing is cached at all. */
 var _RC=null;
 function rcRun(fn){if(_RC)return fn();_RC={};try{return fn();}finally{_RC=null;}}
-function renderAll(){rcRun(function(){renderMaster();renderDetail();renderBell();updateNetStatus();renderBottomNav();});}
+function renderAll(){rcRun(function(){renderMaster();renderDetail();renderBell();updateNetStatus();renderBottomNav();pendUI();});}
 function updateNetStatus(){updateSyncUI();}
 function syncNow(manual){if(manual){SYNC.err=0;}updateSyncUI();
   if(!FS){if(manual)toast(T('Cloud not set up','ક્લાઉડ સેટ નથી'));return;}
@@ -1044,7 +1071,11 @@ function startSession(id){CUR=id;signerAdd(id);try{localStorage.setItem('krsf_la
   if(navigator.onLine!==false)logRepush();}}
 /* Loaders finish one after another; each used to redraw the whole screen. One redraw after
    the last of a burst shows the same thing without redrawing a 1,000-person dashboard eight times. */
-var _RS=0;function renderSoon(){if(_RS)return;_RS=1;setTimeout(function(){_RS=0;renderAll();},0);}
+var _RS=0;function renderSoon(){if(_RS)return;_RS=1;setTimeout(function(){_RS=0;
+  /* v10.0: a redraw rebuilds the form from what is saved, so one arriving from a background
+     refresh wiped whatever was half typed. The new data shows when they save or move on. */
+  if(DIRTY){rcRun(function(){renderMaster();renderBell();updateNetStatus();renderBottomNav();pendUI();});return;}
+  renderAll();},0);}
 function logout(){npHide();LG_DEF=null;try{localStorage.removeItem('krsf_last_uid');}catch(_e){}if(AUTH)AUTH.signOut();CUR=null;BRIDGE_REVIEW=null;BRIDGE_SEL=null;BRIDGE_LINK=null;showLogin();}
 var TEACH_BACK='teachers';
 function selectItem(k,extra){if(DIRTY&&SEL!==k&&!confirm(T('You have unsaved changes. Leave without saving?','સાચવ્યા વગરના ફેરફાર છે. સાચવ્યા વગર જવું?')))return;DIRTY=false;SETUP_TT=null;if(u(k)&&u(k).role==='Teacher'&&!(u(SEL)&&u(SEL).role==='Teacher'))TEACH_BACK=SEL||'teachers';if(k==='reports'&&SEL!=='reports'){REPORT_LEVEL=null;REPORT_ID=null;if(scopeIsTL())REPORT_MODE='bridge';}SEL=k;if(k==='teacherLogs'&&extra)SELTEACHER=extra;if(k==='tlLogs'&&extra)SELTL=extra;document.getElementById('detail').scrollTop=0;renderAll();}
@@ -4352,7 +4383,7 @@ function detailTeacherLogs(){
 function detailMyLogs(){
   const list=entriesFor(CUR).filter(e=>e.userId===CUR).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60);const role=u(CUR).role;
   return `${role==='Teacher'?tHero(T('My logs','મારા લોગ'),T('Recent entries','તાજેતરની નોંધો')):`<div class="dhead"><div><div class="dh-name">${T('My logs','મારા લોગ')}</div><div class="dh-sub">${T('Recent entries','તાજેતરની નોંધો')}</div></div></div>`}
-    <div class="card">${list.length?list.map(e=>{const body=role==='TL'?`${escN(e.summary||'')}${e.observation?`<div class="gu-rem muted" style="margin-top:3px">${escN(e.observation)}</div>`:''}`:`${e.topic?`<b>${escA(e.topic)}</b> `:''}${e.present!==''?`<span class="pill b">${T('Att','હાજરી')} ${e.present}/${e.total}</span>`:''}`;return `<div class="entry" data-d="${e.date}" onclick="openLogDate(this.dataset.d)" style="cursor:pointer"><div class="top"><span>${fmtD(e.date)} · ${escA(e.school||e.visited||'')}</span><span>${e.punchIn?(e.punchIn+' → '+(e.punchOut||T('open','ચાલુ'))):''}</span></div><div class="body">${body}</div></div>`;}).join(''):`<div class="empty">${T('No entries yet.','હજુ નોંધ નથી.')}</div>`}</div>`;
+    <div class="card">${list.length?list.map(e=>{const body=role==='TL'?`${escN(e.summary||'')}${e.observation?`<div class="gu-rem muted" style="margin-top:3px">${escN(e.observation)}</div>`:''}`:`${e.topic?`<b>${escA(e.topic)}</b> `:''}${e.present!==''?`<span class="pill b">${T('Att','હાજરી')} ${e.present}/${e.total}</span>`:''}`;return `<div class="entry" data-d="${e.date}" onclick="openLogDate(this.dataset.d)" style="cursor:pointer"><div class="top"><span>${fmtD(e.date)} · ${escA(e.school||e.visited||'')} ${pendChip(e.id)}</span><span>${e.punchIn?(e.punchIn+' → '+(e.punchOut||T('open','ચાલુ'))):''}</span></div><div class="body">${body}</div></div>`;}).join(''):`<div class="empty">${T('No entries yet.','હજુ નોંધ નથી.')}</div>`}</div>`;
 }
 
 /* ===================== ACTIONS ===================== */
@@ -4370,7 +4401,8 @@ function saveDiary(){const role=u(CUR).role;
     var emptyDiary=(role==='TL')?(!(e.observation&&String(e.observation).trim())&&!(e.schools&&e.schools.length)):(!(e.summary&&String(e.summary).trim())&&e.present===''&&e.total===''&&!(e.challenge&&String(e.challenge).trim()));
     if(emptyDiary&&!confirm(T('Nothing written yet. Save anyway?','હજુ કંઈ લખ્યું નથી. તોપણ સાચવવું?')))return;
     if(isNew)DB.entries.push(e);
-    DIRTY=false;save();pushLog(e);toast(T('Diary saved ✓','ડાયરી સાચવી ✓'));renderAll();}
+    DIRTY=false;save();PEND_SAY=FS?e.id:null;pushLog(e);
+    toast(!FS?T('Diary saved ✓','ડાયરી સાચવી ✓'):navigator.onLine===false?'Saved on this phone. Not sent yet. / ફોનમાં સાચવી. હજુ મોકલાઈ નથી.':'Saved. Sending… / સાચવી. મોકલાય છે…');renderAll();}
 function closeAction(eid,i){const e=DB.entries.find(x=>x.id===eid);if(e&&e.actions[i]){e.actions[i].status='done';e.actions[i].closedOn=realToday();save();toast(T('Marked done ✓','થયું ✓'));renderAll();}}
 /* tapping Done opens an inline optional-note composer; the task closes on Save (note optional) */
 function completeTask(id){REPLY_TASK=id;renderDetail();setTimeout(function(){var ta=document.getElementById('tr_txt');if(ta)ta.focus();},50);}
