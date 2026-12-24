@@ -255,7 +255,22 @@
 .log-box{background:var(--gA-bg,#fef7e0);border-radius:9px;padding:10px 12px;font-size:14px;line-height:1.6}
 .challenge-line{margin-top:6px;font-size:13px;color:#dc2626;font-weight:600}
 .log-empty{font-style:italic;font-size:13px}
-.bulk-panel{background:var(--panel);border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid var(--line)}
+  /* manage users (v10.1) */
+  .um-list{padding:6px 12px}
+  .um-row{display:flex;align-items:center;gap:11px;width:100%;padding:11px 2px;border:0;border-bottom:1px solid var(--line);background:none;font-family:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  .um-row:last-child{border-bottom:0}.um-row .mr-name,.um-row .mr-sub{display:block}.um-row .mr-sub{margin-top:2px}.um-row>.ti{color:var(--soft)}
+  .um-row .pill{white-space:normal;max-width:40%;font-size:11px}
+  button.chip{font-family:inherit}
+  .um-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+  .um-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+  .um-fix{display:flex;align-items:center;gap:8px;width:100%;padding:11px 13px;margin-bottom:12px;border:0;border-radius:10px;background:var(--gA-bg);color:var(--gA-tx);font:700 13.5px inherit;font-family:inherit;cursor:pointer}.um-fix .ti-chevron-right{margin-left:auto}
+  .um-back{margin-bottom:12px}
+  .um-hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .um-err{background:var(--gR-bg);color:var(--gR-tx);font-weight:700;font-size:13.5px;border-radius:10px;padding:11px 13px;margin:14px 0}
+  .um-hand{background:var(--gA-bg);border-radius:10px;padding:2px 13px 13px;margin-top:14px}
+  .um-more{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.um-more summary{font-weight:700;font-size:13.5px;color:var(--brand-d);cursor:pointer}
+  .um-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 12px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 11px}
+  .um-checks label{display:flex;align-items:center;gap:9px;margin:0;padding:8px 0;font-weight:600;font-size:13.5px;cursor:pointer}.um-checks input{width:18px;height:18px;flex-shrink:0;margin:0}
 /* v9.27 bridge course report */
 .bc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bc-row+.bc-row{margin-top:6px}
 .bc-lab{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700;min-width:38px}
@@ -374,7 +389,7 @@ tr.bc-on td{background:var(--brand-tint)}tr.bc-tot td{font-weight:700;background
 <script>
 /* ===================== DATA ===================== */
 const KEY='krsf_md_v3';
-const APP_VERSION='10.0'; /* v10.0 - diaries filled in late now reach everybody who should see them; a diary the server has not confirmed says so on the writer's phone; a background refresh no longer clears a half-typed screen. */ /* v9.28 - anyone still on the default password must choose their own; the login screen no longer hints at the default. */ /* v9.27 - bridge course report: compare any two months or tests, every number says which months and how many schools; month-by-month chart; one rule for On track / Needs attention; uploads keep every test column and each school's teacher link, and ask before a cluster head's schools move to another NGO. */ /* v9.26 - bridge course: progress runs to each school's latest figure (Mid September where September End is not in yet); each upload keeps its column names, the school page shows all three figures by name, and the report says how many schools have the last period. */ /* v9.25 - Punch In / Punch Out removed everywhere (Guru does not use it), and with it GPS capture; old diaries keep their punch times and locations. The PM Overview no longer shows the Team breakdown and Insights cards (Guru does not use them). */ /* v9.24 - toasts sit above the phone bottom bar instead of behind it. */ /* v9.23 - ready for 1,000 people: screens built from indexes instead of re-scanning every diary per teacher; Firebase reads cut about fifteen-fold (only what changed is fetched between daily passes); a leader's phone now gets the full history of every teacher in view, including teachers moved to them; the PM's phone overflows into IndexedDB instead of silently dropping diaries; unsent diaries are re-sent on every open; the Firebase library is kept for offline use. */ /* v9.17 - some failures mean stop, not try harder. The prefix walk added in 9.16 had a flaw found on its first real use: when there is no login for that number at all, no password can ever work, yet the walk tried every prefix and then put a password box in front of the PM - so the message that would have named the real problem was never reached, which is the least useful thing that could have happened. muPwHopeless now names the codes where another attempt is pointless - no account, a malformed address, a disabled account, sign-in not allowed, or Firebase having locked the account after too many tries - and any of them stops at once and says what is wrong. A plain wrong password still walks every prefix and then asks, once. 1,776 checks; 5 new mutations caught, including one that puts the flaw straight back. */
+const APP_VERSION='10.1'; /* v10.1 - Manage users rebuilt: search, one page per person, nothing changes until Save, and a tick only after the server accepts it. */ /* v10.0 - diaries filled in late now reach everybody who should see them; a diary the server has not confirmed says so on the writer's phone; a background refresh no longer clears a half-typed screen. */ /* v9.28 - anyone still on the default password must choose their own; the login screen no longer hints at the default. */ /* v9.27 - bridge course report: compare any two months or tests, every number says which months and how many schools; month-by-month chart; one rule for On track / Needs attention; uploads keep every test column and each school's teacher link, and ask before a cluster head's schools move to another NGO. */ /* v9.26 - bridge course: progress runs to each school's latest figure (Mid September where September End is not in yet); each upload keeps its column names, the school page shows all three figures by name, and the report says how many schools have the last period. */ /* v9.25 - Punch In / Punch Out removed everywhere (Guru does not use it), and with it GPS capture; old diaries keep their punch times and locations. The PM Overview no longer shows the Team breakdown and Insights cards (Guru does not use them). */ /* v9.24 - toasts sit above the phone bottom bar instead of behind it. */ /* v9.23 - ready for 1,000 people: screens built from indexes instead of re-scanning every diary per teacher; Firebase reads cut about fifteen-fold (only what changed is fetched between daily passes); a leader's phone now gets the full history of every teacher in view, including teachers moved to them; the PM's phone overflows into IndexedDB instead of silently dropping diaries; unsent diaries are re-sent on every open; the Firebase library is kept for offline use. */ /* v9.17 - some failures mean stop, not try harder. The prefix walk added in 9.16 had a flaw found on its first real use: when there is no login for that number at all, no password can ever work, yet the walk tried every prefix and then put a password box in front of the PM - so the message that would have named the real problem was never reached, which is the least useful thing that could have happened. muPwHopeless now names the codes where another attempt is pointless - no account, a malformed address, a disabled account, sign-in not allowed, or Firebase having locked the account after too many tries - and any of them stops at once and says what is wrong. A plain wrong password still walks every prefix and then asks, once. 1,776 checks; 5 new mutations caught, including one that puts the flaw straight back. */
 // ===== PASTE YOUR FIREBASE CONFIG BELOW (from Firebase console > Project settings > Web app) =====
 const firebaseConfig = { apiKey:"AIzaSyCkO3m-iI6qPyWkzY04tJlohtUymKXMJZM", authDomain:"krsf-field-app.firebaseapp.com", projectId:"krsf-field-app", storageBucket:"krsf-field-app.firebasestorage.app", messagingSenderId:"16919907999", appId:"1:16919907999:web:87ea4d8be972782d345caa" };
 // =================================================================================================
@@ -647,11 +662,11 @@ function loadSharedSchools(force){ if(!FS)return; if(!fetchDue('schools',864e5,f
     /* schoolsMerge drops the blanks, which is where the index document - it has no name
        field - falls out. */
     var remote=snap.docs.map(function(d){return (d.data()||{}).name;});
-    schoolsMerge(remote); schoolsIndexAdd(DB.schools,true); fetchStamp('schools'); save(); renderAll(); }); };
+    schoolsMerge(remote); schoolsIndexAdd(DB.schools,true); fetchStamp('schools'); save(); renderSoon(); }); };
   FS.collection('schools').doc(SCHOOL_INDEX_ID).get().then(function(idx){
     var names=(idx&&idx.exists&&(idx.data()||{}).names)||null;
     if(Array.isArray(names)&&names.length&&!schoolsIndexBehind(names)){
-      schoolsMerge(names); fetchStamp('schools'); save(); renderAll(); return true; }
+      schoolsMerge(names); fetchStamp('schools'); save(); renderSoon(); return true; }
     return false; })
   .catch(function(){ return false; })   /* index unreadable: behave like every earlier build */
   .then(function(done){ if(done)return; return full(); })
@@ -912,7 +927,7 @@ const overdue=(d,st)=>st==='open'&&d<realToday();
 function initials(n){return (n||'').replace(/\(.*\)/,'').trim().split(/\s+/).slice(0,2).map(function(w){return (w&&w[0])||'';}).join('').toUpperCase();}
 
 /* ===================== STATE ===================== */
-let CUR='pm1',LANG='en',FILTER='all',SEL=null,TASK_TL=null,SELDATE=null,DIRTY=false,TEACHER_CLUS='all',TASK_OPEN_FOR=null,TEACHER_OPEN=null,SELTEACHER=null,SELTL=null,BULK_OPEN=false,BULK_SEL={},QOPEN=null,QP={days:3,students:20,pct:50,mpct:40,mdays:30,lvl:2},ATT_MONTH=null,REPLY_TASK=null,REPORT_LEVEL=null,REPORT_ID=null,REPORT_MODE='marks',HOURS_CLUS='all',TREND_SHOW={},BRIDGE_CLUS='all',BRIDGE_REVIEW=null,BRIDGE_SEL=null,BRIDGE_VIEW='gain',BRIDGE_GROUP='school',BRIDGE_SORT={k:'now',asc:true},BRIDGE_LINK=null,BRIDGE_BAND=null,BRIDGE_GBAND=null,BRIDGE_MISS=null;function selDate(){return SELDATE||today();}function changeDate(v){SELDATE=v||today();renderAll();}
+let CUR='pm1',LANG='en',FILTER='all',SEL=null,TASK_TL=null,SELDATE=null,DIRTY=false,TEACHER_CLUS='all',TASK_OPEN_FOR=null,TEACHER_OPEN=null,SELTEACHER=null,SELTL=null,BULK_SEL={},QOPEN=null,QP={days:3,students:20,pct:50,mpct:40,mdays:30,lvl:2},ATT_MONTH=null,REPLY_TASK=null,REPORT_LEVEL=null,REPORT_ID=null,REPORT_MODE='marks',HOURS_CLUS='all',TREND_SHOW={},BRIDGE_CLUS='all',BRIDGE_REVIEW=null,BRIDGE_SEL=null,BRIDGE_VIEW='gain',BRIDGE_GROUP='school',BRIDGE_SORT={k:'now',asc:true},BRIDGE_LINK=null,BRIDGE_BAND=null,BRIDGE_GBAND=null,BRIDGE_MISS=null;function selDate(){return SELDATE||today();}function changeDate(v){SELDATE=v||today();renderAll();}
 function T(en,gu){return LANG==='gu'?gu:en;}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function toggleLang(){LANG=LANG==='en'?'gu':'en';document.body.classList.toggle('gu',LANG==='gu');document.getElementById('langBtn').textContent=LANG==='en'?'ગુજરાતી':'English';renderAll();}
@@ -1074,11 +1089,13 @@ function startSession(id){CUR=id;signerAdd(id);try{localStorage.setItem('krsf_la
 var _RS=0;function renderSoon(){if(_RS)return;_RS=1;setTimeout(function(){_RS=0;
   /* v10.0: a redraw rebuilds the form from what is saved, so one arriving from a background
      refresh wiped whatever was half typed. The new data shows when they save or move on. */
-  if(DIRTY){rcRun(function(){renderMaster();renderBell();updateNetStatus();renderBottomNav();pendUI();});return;}
+  /* v10.1: nor may it take the cursor out of the Manage users search box mid-word. */
+  var _q=document.activeElement&&document.activeElement.id==='um_q';if(_q)umRefresh();
+  if(DIRTY||_q){rcRun(function(){renderMaster();renderBell();updateNetStatus();renderBottomNav();pendUI();});return;}
   renderAll();},0);}
 function logout(){npHide();LG_DEF=null;try{localStorage.removeItem('krsf_last_uid');}catch(_e){}if(AUTH)AUTH.signOut();CUR=null;BRIDGE_REVIEW=null;BRIDGE_SEL=null;BRIDGE_LINK=null;showLogin();}
 var TEACH_BACK='teachers';
-function selectItem(k,extra){if(DIRTY&&SEL!==k&&!confirm(T('You have unsaved changes. Leave without saving?','સાચવ્યા વગરના ફેરફાર છે. સાચવ્યા વગર જવું?')))return;DIRTY=false;SETUP_TT=null;if(u(k)&&u(k).role==='Teacher'&&!(u(SEL)&&u(SEL).role==='Teacher'))TEACH_BACK=SEL||'teachers';if(k==='reports'&&SEL!=='reports'){REPORT_LEVEL=null;REPORT_ID=null;if(scopeIsTL())REPORT_MODE='bridge';}SEL=k;if(k==='teacherLogs'&&extra)SELTEACHER=extra;if(k==='tlLogs'&&extra)SELTL=extra;document.getElementById('detail').scrollTop=0;renderAll();}
+function selectItem(k,extra){if(DIRTY&&(SEL!==k||k==='users')&&!confirm(T('You have unsaved changes. Leave without saving?','સાચવ્યા વગરના ફેરફાર છે. સાચવ્યા વગર જવું?')))return;DIRTY=false;SETUP_TT=null;if(u(k)&&u(k).role==='Teacher'&&!(u(SEL)&&u(SEL).role==='Teacher'))TEACH_BACK=SEL||'teachers';if(k==='reports'&&SEL!=='reports'){REPORT_LEVEL=null;REPORT_ID=null;if(scopeIsTL())REPORT_MODE='bridge';}if(k==='users'){UM.view='list';UM.top=0;UM.added=null;UM.q=UM.role=UM.ngo='';UM.st='active';UM.n=50;MU_RESET=null;}SEL=k;if(k==='teacherLogs'&&extra)SELTEACHER=extra;if(k==='tlLogs'&&extra)SELTL=extra;document.getElementById('detail').scrollTop=0;renderAll();}
 
 /* ----- MASTER ----- */
 function renderMaster(){return rcRun(renderMaster0);}
@@ -2234,18 +2251,6 @@ function schoolsForTL(tlid){var set={},_sees=seesFn(tlid);DB.users.forEach(funct
    `tl`, so reusing it would have made those old leaders cluster heads the day this shipped.
    One level only - a cluster head reports to nobody, enforced here and not just on screen. */
 function reportsOf(tlid){if(!tlid)return [];return DB.users.filter(function(x){return x&&x.role==='TL'&&x.active!==false&&x.id!==tlid&&x.reportsTo===tlid;}).map(function(x){return x.id;});}
-function muCanReportTo(tlid,headId){var x=u(tlid);if(!x||x.role!=='TL')return false;if(!headId)return true;if(headId===tlid)return false;
-  var h=u(headId);if(!h||h.role!=='TL'||h.active===false)return false;if(h.reportsTo)return false;if(reportsOf(tlid).length)return false;return true;}
-function muSetReportsTo(tlid,headId){headId=headId?String(headId):'';var x=u(tlid);if(!x)return false;if((x.reportsTo||'')===headId)return false;
-  if(!muCanReportTo(tlid,headId)){toast(T('Not allowed — only one level. A leader with people under them cannot report to anyone, and nobody can report to someone who reports to someone.','મંજૂર નથી — ફક્ત એક સ્તર.'));renderAll();return false;}
-  x.reportsTo=headId;save();
-  if(FS){try{syncTrack(FS.collection('appusers').doc(tlid).set({id:tlid,name:x.name,role:x.role,phone:x.phone,tl:x.tl||'',cluster:x.cluster||'',active:x.active!==false,reportsTo:headId,updatedAt:Date.now()},{merge:true}));}catch(err){console.warn('muSetReportsTo',err);}}
-  toast(T('Updated','બદલ્યું')+' ✓');renderAll();return true;}
-/* ---- overseeing an NGO (v9.19) ----
-   Guru's top level splits by NGO, not by person: Souvik oversees KCT, Dnyaneshwar JCT, and
-   Jignesh runs both. "Reports to" cannot give one person two bosses who each see half, so a
-   leader can instead oversee whole NGOs. Own view only, like reportsOf. An overseer is left out
-   of every other overseer's view, so two people over the same NGO never see each other. */
 function overseesOf(tlid){var x=u(tlid);if(!x||x.role!=='TL'||x.active===false)return [];return (x.oversees||[]).map(function(c){return bridgeNorm(c);}).filter(Boolean);}
 function inOversight(tlid,code){var o=overseesOf(tlid);return !!code&&o.indexOf(bridgeNorm(code))>-1;}
 function overseenTLs(tlid){var o=overseesOf(tlid);if(!o.length)return [];
@@ -2253,26 +2258,6 @@ function overseenTLs(tlid){var o=overseesOf(tlid);if(!o.length)return [];
     if(x.oversees&&x.oversees.length)return false;
     if(o.indexOf(bridgeNorm(clusterOf(x)))>-1)return true;
     return reportsOf(x.id).some(function(r){return o.indexOf(bridgeNorm(clusterOf(u(r))))>-1;});}).map(function(x){return x.id;});}
-function muSetOversees(tlid,code,on){var x=u(tlid);if(!x||x.role!=='TL')return false;code=(code==null?'':String(code)).trim();if(!code)return false;
-  var set=(x.oversees||[]).slice(),k=bridgeNorm(code),i=-1;set.forEach(function(c,j){if(bridgeNorm(c)===k)i=j;});
-  if(on&&i===-1)set.push(code);else if(!on&&i>-1)set.splice(i,1);else return false;
-  x.oversees=set;save();
-  if(FS){try{syncTrack(FS.collection('appusers').doc(tlid).set({id:tlid,name:x.name,role:x.role,phone:x.phone,tl:x.tl||'',cluster:x.cluster||'',active:x.active!==false,oversees:set,updatedAt:Date.now()},{merge:true}));}catch(err){console.warn('muSetOversees',err);}}
-  toast(T('Updated','બદલ્યું')+' ✓');renderAll();return true;}
-/* The Manage users control. A leader with people under them gets a count instead of a
-   dropdown, because one level is the rule: they cannot be put under anyone. */
-function muReportsSel(x){if(!x||x.role!=='TL')return '';
-  var mine=reportsOf(x.id);
-  if(mine.length)return '<span class="muted" style="font-size:12px;white-space:nowrap">'+mine.length+' '+T('report to them','તેમને રિપોર્ટ કરે છે')+'</span>';
-  var h=x.reportsTo?u(x.reportsTo):null;
-  return '<select class="fld" data-id="'+escA(x.id)+'" title="'+T('Reports to','કોને રિપોર્ટ કરે')+'" style="padding:5px 7px;max-width:160px" onchange="muSetReportsTo(this.dataset.id,this.value)" data-lz="rt">'
-    +(h?('<option value="'+escA(h.id)+'" selected>'+T('Reports to','રિપોર્ટ')+' '+escA(h.name)+'</option>'):('<option value="">'+T('Reports to nobody','કોઈને રિપોર્ટ નહીં')+'</option>'))+'</select>';}
-/* the full list, exactly as it was always drawn */
-function muReportsOpts(x){
-  var heads=DB.users.filter(function(y){return y&&y.role==='TL'&&y.active!==false&&y.id!==x.id&&!y.reportsTo;});
-  if(x.reportsTo&&!heads.some(function(y){return y.id===x.reportsTo;})){var cur=u(x.reportsTo);if(cur)heads.unshift(cur);}
-  return '<option value="">'+T('Reports to nobody','કોઈને રિપોર્ટ નહીં')+'</option>'
-    +heads.map(function(y){return '<option value="'+escA(y.id)+'"'+(x.reportsTo===y.id?' selected':'')+'>'+T('Reports to','રિપોર્ટ')+' '+escA(y.name)+'</option>';}).join('');}
 function overviewActivity(){var _sc=scopeIsTL()?scopeTeachers().map(function(x){return x.id;}):null;var es=DB.entries.filter(function(e){return e.role==='Teacher'&&hasDiary(e)&&!(u(e.userId)&&u(e.userId).active===false)&&(!_sc||_sc.indexOf(e.userId)>-1);});es.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||String(b.id).localeCompare(String(a.id));});es=es.slice(0,15);var rows=es.length?es.map(function(e){var nm=(u(e.userId)&&u(e.userId).name)||'Teacher';var sch=e.school||(e.schools&&e.schools[0])||'';var att=(e.present!=null&&e.present!==''&&e.total!=null&&e.total!=='')?(' · '+e.present+'/'+e.total):'';var work=escN(e.summary||'');var chal=(e.challenge&&e.challenge!=='None.'&&e.challenge!=='None')?('<div style="color:#b3261e;font-size:12px;margin-top:3px">⚠ '+escN(e.challenge)+'</div>'):'';return '<div class="mrow" style="border:1px solid var(--line);margin-bottom:6px;display:block"><div style="font-weight:700">'+nm+clTag(u(e.userId))+' <span class="muted" style="font-weight:400;font-size:12px">'+fmtD(e.date)+'</span></div><div class="muted" style="font-size:12.5px">'+sch+att+'</div>'+(work?('<div style="font-size:13px;margin-top:2px">'+work+'</div>'):'')+chal+'</div>';}).join(''):('<div class="empty">'+T('No teacher activity yet','હજુ કોઈ પ્રવૃત્તિ નથી')+'</div>');return '<div class="card"><h3><i class="ti ti-activity"></i> '+T('Recent activity','તાજેતરની પ્રવૃત્તિ')+'</h3>'+rows+'</div>';}function overviewChallenges(){var _sc=scopeIsTL()?scopeTeachers().map(function(x){return x.id;}):null;var es=DB.entries.filter(function(e){return e.role==='Teacher'&&e.challenge&&String(e.challenge).trim()&&e.challenge!=='None.'&&e.challenge!=='None'&&(!_sc||_sc.indexOf(e.userId)>-1);});es.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||String(b.id).localeCompare(String(a.id));});es=es.slice(0,20);var rows=es.length?es.map(function(e){var nm=(u(e.userId)&&u(e.userId).name)||'Teacher';var sch=e.school||(e.schools&&e.schools[0])||'';return '<div class="mrow" style="border:1px solid var(--line);border-left:3px solid #b3261e;margin-bottom:6px;display:block"><div style="font-weight:700">'+nm+clTag(u(e.userId))+' <span class="muted" style="font-weight:400;font-size:12px">'+fmtD(e.date)+(sch?(' · '+escA(sch)):'')+'</span></div><div style="font-size:13px;margin-top:2px">'+escA(e.challenge)+'</div></div>';}).join(''):('<div class="empty">'+T('No challenges reported','કોઈ સમસ્યા નોંધાઈ નથી')+'</div>');return '<div class="card"><h3><i class="ti ti-flag"></i> '+T('Challenges from teachers','શિક્ષકોની સમસ્યાઓ')+'</h3>'+rows+'</div>';}function clusterOf(t){if(!t)return '';var MAP={tl_nilesh:'Dahod',tl_yogesh:'SVT',tl_falguni:'SVT',tl_bhargav:'KCT',tl_martin:'JCT',tl_jignesh:'JCT'};if(t.role==='TL')return t.cluster||MAP[t.id]||'';
   /* A teacher's OWN NGO wins when it is set. ONE TEAM LEADER CAN RUN TWO NGOs - Yogesh runs
      SVT and GST - and until this existed every teacher under him read SVT whichever NGO they
@@ -2442,17 +2427,6 @@ function loadSharedUsers(force){if(!FS)return Promise.resolve();if(!fetchDue('us
         if(r.srv){usersCursorSet(started);usersFullAtSet(started);fetchStamp('users');}save();renderSoon();
       }).catch(function(e2){quotaWarn(e2);console.warn('loadSharedUsers',e2);});}
     quotaWarn(err);console.warn('loadSharedUsers',err);});}
-/* v9.23 - Manage users drew a full list of every leader inside every teacher's dropdown: at
-   1,000 people that is 140,000 options and six seconds of a frozen screen on a laptop. A closed
-   dropdown only ever shows its chosen option, so that is all that is drawn; the full list - the
-   very same one - is put in the moment the dropdown is touched, clicked or reached by keyboard,
-   before it opens. The dropdown's width is set by its style, not by its options. */
-function muTlOptsLazy(sel){var t=sel?u(sel):null;return (t&&t.role==='TL')?('<option value="'+t.id+'" selected>'+t.name+'</option>'):'<option value="">—</option>';}
-function lzFill(ev){var s=ev&&ev.target;if(!s||s.tagName!=='SELECT'||!s.getAttribute||!s.getAttribute('data-lz'))return;
-  var k=s.getAttribute('data-lz'),x=u(s.getAttribute('data-id'));s.removeAttribute('data-lz');
-  if(k==='tl')s.innerHTML=muTlOpts(x?x.tl:'');else if(k==='rt'&&x)s.innerHTML=muReportsOpts(x);}
-try{['focusin','mousedown','keydown'].forEach(function(t){document.addEventListener(t,lzFill,true);});document.addEventListener('touchstart',lzFill,{capture:true,passive:true});}catch(_e){}
-function muTlOpts(sel){var tls=DB.users.filter(function(x){return x.role==='TL';});return '<option value="">—</option>'+tls.map(function(t){return '<option value="'+t.id+'" '+(sel===t.id?'selected':'')+'>'+t.name+'</option>';}).join('');}
 /* ---- Bulk teacher import ----
    Reads a CSV of teachers and shows exactly what WOULD happen before anything is written.
    Nothing reaches Firebase until the confirm button is pressed, and even then it only ever
@@ -2691,38 +2665,226 @@ function impCard(){
     +'<div style="font-weight:800;margin:12px 0 6px">'+c.create.length+' '+T('will be added','ઉમેરાશે')+'</div>'+tbl
     +'<button class="btn block" style="margin-top:10px" onclick="impRun()">'+T('Add these teachers','આ શિક્ષકો ઉમેરો')+'</button>'
     +'<button class="btn ghost block" style="margin-top:8px" onclick="impClear()">'+T('Cancel','રદ કરો')+'</button></div>';}
-function detailUsers(){var addCard='<div class="card"><h3><i class="ti ti-user-plus"></i> '+T('Add user','નવો યુઝર')+'</h3><label>'+T('Name','નામ')+'</label><input id="mu_name" class="fld"><label>'+T('Mobile number','મોબાઇલ નંબર')+'</label><input id="mu_phone" class="fld" inputmode="numeric"><label>'+T('Role','ભૂમિકા')+'</label><select id="mu_role" class="fld" onchange="muRoleChange()"><option value="Teacher">Teacher</option><option value="TL">Team Leader</option><option value="PM">PM</option></select><div id="mu_tlwrap"><label>'+T('Under Team Leader','ટીમ લીડર હેઠળ')+'</label><select id="mu_tl" class="fld">'+muTlOpts('')+'</select></div><div id="mu_clwrap" style="display:none"><label>'+T('NGO / cluster code (e.g. SVT, KCT, JCT, Dahod, GST)','NGO / ક્લસ્ટર કોડ (દા.ત. SVT, KCT, JCT, Dahod, GST)')+'</label><input id="mu_cluster" class="fld"></div><div class="muted" style="font-size:12px;margin:6px 0">'+T('Password = last 4 digits of the mobile number.','પાસવર્ડ = મોબાઇલના છેલ્લા 4 અંક.')+'</div><label>'+T('Password (optional)','પાસવર્ડ (વૈકલ્પિક)')+'</label><input id="mu_pw" class="fld" placeholder="'+T('Blank = last 4 digits','ખાલી = છેલ્લા 4 અંક')+'"><button class="btn block" onclick="muAdd()">'+T('Add user','યુઝર ઉમેરો')+'</button></div>';var roles=['PM','TL','Teacher'];var listCard='';roles.forEach(function(role){var us=DB.users.filter(function(x){return x.role===role;});if(!us.length)return;listCard+='<div class="card"><h3>'+role+' ('+us.length+')</h3>'+us.map(function(x){var cl=clusterOf(x);var inactive=x.active===false;var roleSel='<select class="fld" data-id="'+x.id+'" style="padding:5px 7px;max-width:110px" onchange="muSetRole(this.dataset.id,this.value)">'+['Teacher','TL','PM'].map(function(r){return '<option '+(x.role===r?'selected':'')+'>'+r+'</option>';}).join('')+'</select>';var ra=(x.role==='Teacher')?'<select class="fld" data-id="'+x.id+'" style="padding:5px 7px;max-width:140px" onchange="muReassign(this.dataset.id,this.value)" data-lz="tl">'+muTlOptsLazy(x.tl)+'</select>':'';var rt=muReportsSel(x);var ngoSel=(x.role==='TL'||x.role==='Teacher')?('<select class="fld" data-id="'+x.id+'" title="'+(x.role==='Teacher'?(x.cluster?T('NGO set on this teacher','આ શિક્ષક પર સેટ કરેલ NGO'):T('NGO inherited from their team leader','ટીમ લીડર પરથી આવેલ NGO')):T('NGO','NGO'))+'" style="padding:5px 7px;max-width:110px" onchange="muSetCluster(this.dataset.id,this.value)">'+ngoOpts(cl)+'</select>'):'';var seesRow='';if(x.role==='TL'){var others=DB.users.filter(function(y){return y.role==='TL'&&y.active!==false&&y.id!==x.id;});if(others.length){var seesSet=x.seesAlso||[];var chips=others.map(function(y){var on=seesSet.indexOf(y.id)>-1;return '<span class="chip '+(on?'on':'')+'" onclick="muSetSeesAlso(\''+x.id+'\',\''+y.id+'\','+(!on)+')">'+y.name+'</span>';}).join('');seesRow='<div style="width:100%;margin-top:6px"><div class="muted" style="font-size:11.5px;margin-bottom:4px">'+T('Also sees teams of:','આ પણ ટીમો જુએ છે:')+'</div><div class="chips" style="margin-bottom:0">'+chips+'</div></div>';}}var monitorsRow='';if(x.role==='TL'){var others2=DB.users.filter(function(y){return y.role==='TL'&&y.active!==false&&y.id!==x.id;});if(others2.length){var monSet=x.monitorsTLs||[];var chips2=others2.map(function(y){var on=monSet.indexOf(y.id)>-1;return '<span class="chip '+(on?'on':'')+'" onclick="muSetMonitorsTL(\''+x.id+'\',\''+y.id+'\','+(!on)+')">'+y.name+'</span>';}).join('');monitorsRow='<div style="width:100%;margin-top:6px"><div class="muted" style="font-size:11.5px;margin-bottom:4px">'+T('Also monitors:','આ પણ મોનિટર કરે છે:')+'</div><div class="chips" style="margin-bottom:0">'+chips2+'</div></div>';}}var ovRow='';if(x.role==='TL'){var ngos3=ngoActive();if(ngos3.length){var ovSet=(x.oversees||[]).map(function(c){return bridgeNorm(c);});var chips3=ngos3.map(function(n){var on=ovSet.indexOf(bridgeNorm(n.code))>-1;return '<span class="chip '+(on?'on':'')+'" onclick="muSetOversees(\''+x.id+'\',\''+escAJ(n.code)+'\','+(!on)+')">'+escA(n.code)+'</span>';}).join('');ovRow='<div style="width:100%;margin-top:6px"><div class="muted" style="font-size:11.5px;margin-bottom:4px">'+T('Oversees NGOs:','આ NGO સંભાળે છે:')+'</div><div class="chips" style="margin-bottom:0">'+chips3+'</div></div>';}}return '<div class="mrow" style="border:1px solid var(--line);margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;'+(inactive?'opacity:.55':'')+'"><div style="flex:1;min-width:130px"><div style="font-weight:700">'+x.name+(x.role!=='TL'&&cl?' <span class="pill b" style="font-size:10px">'+escA(cl)+'</span>':'')+(inactive?' <span class="pill r" style="font-size:10px">'+T('inactive','બંધ')+'</span>':'')+'</div><div class="muted" style="font-size:12px">'+(x.phone||'')+'</div></div>'+roleSel+ngoSel+ra+rt+'<button class="btn ghost" style="padding:5px 9px;font-size:12px" data-id="'+x.id+'" onclick="muSetActive(this.dataset.id,'+(inactive?'true':'false')+')">'+(inactive?T('Activate','ચાલુ કરો'):T('Deactivate','બંધ કરો'))+'</button>'+(muCanReset(x)?('<button class="btn ghost" style="padding:5px 9px;font-size:12px" data-id="'+x.id+'" onclick="muChangePw(this.dataset.id)">'+T('Change password','પાસવર્ડ બદલો')+'</button>'):'')+seesRow+monitorsRow+ovRow+'</div>';}).join('')+'</div>';});/* bulk assign panel */
-var allTLs=DB.users.filter(function(x){return x.role==='TL'&&x.active!==false;});
-var allTeachers=DB.users.filter(function(x){return x.role==='Teacher'&&x.active!==false;});
-var clusters=[...new Set(allTLs.map(clusterOf).concat(allTeachers.map(clusterOf)).filter(Boolean))].sort();
-var bulkToggleBtn='<button class="btn ghost block" style="margin-bottom:10px" onclick="toggleBulkAssign()"><i class="ti ti-'+(BULK_OPEN?'x':'send')+'"></i> '+T('Bulk assign task','બધાને કાર્ય')+(BULK_OPEN?' ✕':'')+'</button>';
-var bulkPanel='';
-if(BULK_OPEN){
-  var allAssignable=allTLs.concat(allTeachers);
-  var selCount=Object.keys(BULK_SEL).length;
-  var filterChips='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'
-    +'<button class="btn sm '+(allTLs.every(function(x){return BULK_SEL[x.id];})?'':'ghost')+'" style="width:auto;font-size:12px" onclick="bulkSelectGroup('+JSON.stringify(allTLs.map(function(x){return x.id;})).replace(/"/g,"'")+','+(!allTLs.every(function(x){return BULK_SEL[x.id];}))+')">'+T('All TLs','બધા TL')+'</button>'
-    +'<button class="btn sm '+(allTeachers.every(function(x){return BULK_SEL[x.id];})?'':'ghost')+'" style="width:auto;font-size:12px" onclick="bulkSelectGroup('+JSON.stringify(allTeachers.map(function(x){return x.id;})).replace(/"/g,"'")+','+(!allTeachers.every(function(x){return BULK_SEL[x.id];}))+')">'+T('All teachers','બધા શિક્ષક')+'</button>'
-    +clusters.map(function(c){var cids=allAssignable.filter(function(x){return clusterOf(x)===c;}).map(function(x){return x.id;});var allOn=cids.length&&cids.every(function(id){return BULK_SEL[id];});return '<button class="btn sm '+(allOn?'':'ghost')+'" style="width:auto;font-size:12px" onclick="bulkSelectGroup('+JSON.stringify(cids).replace(/"/g,"'")+','+(!allOn)+')">'+escA(c)+'</button>';}).join('')
-    +'</div>';
-  var userList=allAssignable.map(function(x){var cl=clusterOf(x);return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="toggleBulkSel(\''+x.id+'\')">'
-    +'<input type="checkbox" '+(BULK_SEL[x.id]?'checked':'')+' onclick="event.stopPropagation();toggleBulkSel(\''+x.id+'\')" style="width:18px;height:18px;flex-shrink:0">'
-    +'<div style="flex:1"><div style="font-weight:600;font-size:14px">'+escA(x.name)+'</div><div class="muted" style="font-size:12px">'+x.role+(cl?' · '+cl:'')+'</div></div>'
-    +'</div>';}).join('');
-  bulkPanel='<div class="bulk-panel">'
-    +'<div style="font-weight:700;font-size:15px;margin-bottom:10px">'+T('Bulk assign task','બધાને કાર્ય સોંપો')+'</div>'
-    +filterChips
-    +'<div style="max-height:240px;overflow-y:auto;margin-bottom:12px">'+userList+'</div>'
-    +'<label style="font-size:13px;font-weight:600">'+T('Task','કાર્ય')+'</label>'
-    +'<textarea id="bulk_text" placeholder="'+T('Task description…','કાર્ય વર્ણન…')+'" style="min-height:48px;margin-bottom:8px"></textarea>'
-    +'<label style="font-size:13px;font-weight:600">'+T('Due','મુદત')+'</label>'
-    +'<input type="date" id="bulk_due" value="'+addDays(realToday(),5)+'" style="margin-bottom:12px">'
-    +'<button class="btn block" '+(selCount===0?'disabled':'')+' onclick="submitBulkAssign()">'+T('Assign to','સોંપો')+' '+selCount+' '+T('people','લોકો')+'</button>'
-    +'</div>';
-}
-return '<div class="dhead"><div class="dh-title">'+T('Manage users','યુઝર મેનેજ')+'</div></div><button class="btn ghost block" style="margin-bottom:10px" onclick="selectItem(\'export\')"><i class="ti ti-download"></i> '+T('Export data (CSV)','ડેટા એક્સપોર્ટ (CSV)')+'</button>'+muResetCard()+bulkToggleBtn+bulkPanel+ngoCard()+impCard()+addCard+listCard;}
-function submitBulkAssign(){var text=(document.getElementById('bulk_text')||{}).value||'';text=text.trim();var due=(document.getElementById('bulk_due')||{}).value||addDays(realToday(),5);var ids=Object.keys(BULK_SEL);if(!text||!ids.length){toast(T('Select people and enter a task','લોકો પસંદ કરો અને કાર્ય લખો'));return;}ids.forEach(function(id){assignTeacherTask(id,text,due);});toast(T('Task assigned to','કાર્ય સોંપ્યું')+' '+ids.length+' '+T('people','લોકો')+' ✓');BULK_OPEN=false;BULK_SEL={};renderDetail();}
-function muRoleChange(){var r=val('mu_role');var a=document.getElementById('mu_tlwrap'),b=document.getElementById('mu_clwrap');if(a)a.style.display=(r==='Teacher')?'':'none';if(b)b.style.display=(r==='TL')?'':'none';}
+/* ==== Manage users (rebuilt in v10.1) ====
+   The old screen drew every control for every person on one page and applied each tap at once.
+   Now: a searchable list, one page per person, and nothing changes until Save.
+   Everything one Save touches goes to the server as one batch - all of it or none of it - and
+   this phone's copy changes only AFTER the server has accepted, so a tick means it is saved. */
+var UM={view:'list',id:'',q:'',role:'',ngo:'',st:'active',n:50,top:0,added:null};
+function umTop(v){var d=document.getElementById('detail'),e=document.scrollingElement;
+  if(v==null)return Math.max(d?d.scrollTop:0,e?e.scrollTop:0);
+  if(d)d.scrollTop=v;if(e)e.scrollTop=v;}
+function umGo(view,id){
+  if(DIRTY&&!confirm(T('You have unsaved changes. Leave without saving?','સાચવ્યા વગરના ફેરફાર છે. સાચવ્યા વગર જવું?')))return;
+  DIRTY=false;if(UM.view==='list')UM.top=umTop();
+  UM.view=view;UM.id=id||'';MU_RESET=null;if(view!=='list')UM.added=null;if(view==='bulk')BULK_SEL={};
+  renderDetail();umTop(view==='list'?UM.top:0);}
+function umRole(r){return r==='TL'?T('Team leader','ટીમ લીડર'):r==='PM'?T('PM','PM'):T('Teacher','શિક્ષક');}
+function umByName(a,b){return String(a.name||'').localeCompare(String(b.name||''),undefined,{numeric:true});}
+function umLeaders(not){return DB.users.filter(function(x){return x.role==='TL'&&x.active!==false&&x.id!==not;}).sort(umByName);}
+function umTeam(id){return DB.users.filter(function(x){return x.role==='Teacher'&&x.active!==false&&x.tl===id;});}
+function umLeadOf(x){var t=x.tl?u(x.tl):null;return (t&&t.role==='TL')?t:null;}
+/* Why somebody needs attention: such people quietly drop out of dashboards and reports. */
+function umProblem(x){if(x.active===false)return '';
+  if(x.role==='Teacher'){var t=umLeadOf(x);if(!t)return T('No team leader','ટીમ લીડર નથી');if(t.active===false)return T('Their team leader is stopped','તેમના ટીમ લીડર બંધ છે');}
+  if(x.role==='TL'&&!clusterOf(x))return T('No NGO','NGO નથી');
+  return '';}
+function umLeadOpts(sel,not,blank){var ls=umLeaders(not),cur=sel?u(sel):null;
+  if(cur&&cur.id!==not&&ls.indexOf(cur)<0)ls.unshift(cur);
+  return '<option value="">'+blank+'</option>'+ls.map(function(t){var c=clusterOf(t);
+    return '<option value="'+escA(t.id)+'"'+(sel===t.id?' selected':'')+'>'+escA(t.name)+(c?' — '+escA(c):'')+((t.active===false||t.role!=='TL')?' ('+T('stopped','બંધ')+')':'')+'</option>';}).join('');}
+function umNgoOpts(sel,blank){return ngoOpts(sel).replace('<option value="">—</option>','<option value="">'+blank+'</option>');}
+/* ---- the list ---- */
+function umMatches(){var q=UM.q.trim().toLowerCase();
+  return DB.users.filter(function(x){
+    if(UM.st==='active'&&x.active===false)return false;
+    if(UM.st==='stopped'&&x.active!==false)return false;
+    if(UM.st==='fix'&&!umProblem(x))return false;
+    if(UM.ngo&&bridgeNorm(clusterOf(x))!==bridgeNorm(UM.ngo))return false;
+    if(q){var t=x.role==='Teacher'?umLeadOf(x):null;
+      if((String(x.name||'')+' '+String(x.phone||'')+' '+(t?t.name:'')).toLowerCase().indexOf(q)<0)return false;}
+    return true;});}
+function umListHtml(){var all=umMatches(),cnt={PM:0,TL:0,Teacher:0};all.forEach(function(x){cnt[x.role]=(cnt[x.role]||0)+1;});
+  var chip=function(r,l,n){return '<button type="button" class="chip '+(UM.role===r?'on':'')+'" onclick="umSetRole(\''+r+'\')">'+l+' '+n+'</button>';};
+  var ord={PM:0,TL:1,Teacher:2},us=all.filter(function(x){return !UM.role||x.role===UM.role;}).sort(function(a,b){return (ord[a.role]-ord[b.role])||umByName(a,b);});
+  var h='<div class="chips" style="margin-bottom:10px">'+chip('',T('All','બધા'),all.length)+chip('TL',T('Team leaders','ટીમ લીડર'),cnt.TL)+chip('Teacher',T('Teachers','શિક્ષકો'),cnt.Teacher)+chip('PM','PM',cnt.PM)+'</div>';
+  if(!us.length)return h+'<div class="card"><div class="empty">'+T('Nobody matches. Clear the search or the filters.','કોઈ મળ્યું નથી. શોધ અથવા ફિલ્ટર કાઢી નાખો.')+'</div></div>';
+  return h+'<div class="card um-list">'+us.slice(0,UM.n).map(function(x){var c=clusterOf(x),t=x.role==='Teacher'?umLeadOf(x):null,p=umProblem(x);
+    var n=x.role==='TL'?umTeam(x.id).length:0;
+    return '<button type="button" class="um-row" data-id="'+escA(x.id)+'" onclick="umGo(\'edit\',this.dataset.id)"><span class="ava n">'+escA(initials(x.name))+'</span><span class="mr-mid"><span class="mr-name">'+escA(x.name||'—')+'</span><span class="mr-sub">'
+      +[umRole(x.role),c?escA(c):'',t?escA(t.name):'',x.role==='TL'?n+' '+(n===1?T('teacher','શિક્ષક'):T('teachers','શિક્ષકો')):''].filter(Boolean).join(' · ')+'</span></span>'
+      +(x.active===false?'<span class="pill r">'+T('Stopped','બંધ')+'</span>':p?'<span class="pill a">'+p+'</span>':'')+'<i class="ti ti-chevron-right"></i></button>';}).join('')
+    +(us.length>UM.n?'<button type="button" class="btn ghost block" style="margin-top:10px" onclick="UM.n+=100;umRefresh()">'+T('Show more','વધુ બતાવો')+' ('+(us.length-UM.n)+')</button>':'')+'</div>';}
+function umRefresh(){var e=document.getElementById('umList');if(e)e.innerHTML=umListHtml();}
+/* Typing in the search box is not an edit, so it must not trip the unsaved-changes warning. */
+function umSearch(el,ev){ev.stopPropagation();UM.q=el.value;UM.n=50;umRefresh();}
+function umSetRole(r){UM.role=r;UM.n=50;umRefresh();}
+function umFilter(k,v){UM[k]=v;UM.n=50;DIRTY=false;umRefresh();}
+function umList(){var fix=DB.users.filter(umProblem).length;
+  var act=function(v,ic,l){return '<button type="button" class="btn ghost sm" onclick="'+(v==='export'?"selectItem('export')":"umGo('"+v+"')")+'"><i class="ti ti-'+ic+'"></i> '+l+'</button>';};
+  return '<div class="dhead"><div class="dh-name">'+T('Manage users','યુઝર મેનેજ')+'</div></div>'+umAddedCard()
+    +'<button type="button" class="btn block" onclick="umGo(\'add\')"><i class="ti ti-user-plus"></i> '+T('Add a person','નવી વ્યક્તિ ઉમેરો')+'</button>'
+    +'<div class="um-acts">'+act('import','users',T('Import teachers','શિક્ષક ઇમ્પોર્ટ'))+act('ngos','building-community',T('NGOs','NGO'))+act('bulk','send',T('Give a task to many','ઘણાને કાર્ય આપો'))+act('export','download',T('Export','એક્સપોર્ટ'))+'</div>'
+    +(fix&&UM.st!=='fix'?'<button type="button" class="um-fix" onclick="umShowFix()"><i class="ti ti-alert-triangle"></i> '+fix+' '+(fix===1?T('person needs fixing','વ્યક્તિની વિગત સુધારવાની છે'):T('people need fixing','વ્યક્તિની વિગત સુધારવાની છે'))+'<i class="ti ti-chevron-right"></i></button>':'')
+    +'<input class="fld" id="um_q" type="search" autocomplete="off" placeholder="'+T('Search name, mobile or team leader','નામ, મોબાઇલ કે ટીમ લીડર શોધો')+'" value="'+escA(UM.q)+'" oninput="umSearch(this,event)">'
+    +'<div class="um-two"><select class="fld" id="um_fngo" aria-label="NGO" onchange="umFilter(\'ngo\',this.value)">'+umNgoOpts(UM.ngo,T('All NGOs','બધા NGO'))+'</select>'
+    +'<select class="fld" id="um_fst" aria-label="'+T('Status','સ્થિતિ')+'" onchange="umFilter(\'st\',this.value);renderDetail()">'+[['active',T('Working','ચાલુ')],['stopped',T('Stopped','બંધ')],['fix',T('Needs fixing','સુધારવાના')],['all',T('Everyone','બધા')]].map(function(o){return '<option value="'+o[0]+'"'+(UM.st===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>'
+    +'<div id="umList">'+umListHtml()+'</div>';}
+function umShowFix(){UM.st='fix';UM.role='';UM.ngo='';UM.q='';UM.n=50;renderDetail();}
+function umBack(){return '<button type="button" class="btn ghost sm um-back" onclick="umGo(\'list\')"><i class="ti ti-arrow-left"></i> '+T('All users','બધા યુઝર')+'</button>';}
+/* ---- one person ---- */
+function umChecks(name,items,on){return '<div class="um-checks">'+items.map(function(o){return '<label><input type="checkbox" name="'+name+'" value="'+escA(o[0])+'"'+(on(o[0])?' checked':'')+'> '+escA(o[1])+'</label>';}).join('')+'</div>';}
+function umEdit(){var x=u(UM.id);if(!x){UM.view='list';return umList();}
+  var self=x.id===CUR,act=x.active!==false,others=umLeaders(x.id),mine=reportsOf(x.id);
+  var opt=function(v,l,s){return '<option value="'+v+'"'+(s?' selected':'')+'>'+l+'</option>';};
+  var heads=others.filter(function(y){return !y.reportsTo||y.id===x.reportsTo;});
+  var some=(x.seesAlso||[]).length+(x.monitorsTLs||[]).length+(x.oversees||[]).length,ov=(x.oversees||[]).map(bridgeNorm);
+  return umBack()+'<div class="dhead"><div><div class="dh-name">'+escA(x.name||'')+'</div><div class="dh-sub">'+umRole(x.role)+(clusterOf(x)?' · '+escA(clusterOf(x)):'')+(act?'':' · '+T('Stopped','બંધ'))+'</div></div></div>'+muResetCard()
+    +(umProblem(x)?'<div class="um-err">'+umProblem(x)+'</div>':'')
+    +'<div class="card" id="umForm"><label for="um_name">'+T('Name','નામ')+'</label><input id="um_name" class="fld" maxlength="80" value="'+escA(x.name||'')+'">'
+    +'<label>'+T('Mobile number','મોબાઇલ નંબર')+'</label><div style="font-weight:700">'+escA(x.phone||'—')+'</div><div class="um-hint">'+T('This is also their login, so it cannot be changed here.','આ તેમનું લોગિન પણ છે, તેથી અહીં બદલી શકાતો નથી.')+'</div>'
+    +(self?'<div class="um-hint" style="margin-top:12px">'+T('This is you. Another PM must change your role or stop your login.','આ તમે છો. તમારી ભૂમિકા કે લોગિન બીજા PM જ બદલી શકે.')+'</div>'
+      :'<label for="um_role">'+T('Role','ભૂમિકા')+'</label><select id="um_role" class="fld" onchange="umShow()">'+['Teacher','TL','PM'].map(function(r){return opt(r,umRole(r),x.role===r);}).join('')+'</select>')
+    +'<div id="um_wT"><label for="um_tl">'+T('Team leader','ટીમ લીડર')+'</label><select id="um_tl" class="fld" onchange="umShow()">'+umLeadOpts(x.tl,x.id,T('— choose —','— પસંદ કરો —'))+'</select>'
+    +'<label for="um_ngoT">NGO</label><select id="um_ngoT" class="fld">'+umNgoOpts(x.cluster||'',T('Same as team leader','ટીમ લીડર પ્રમાણે'))+'</select></div>'
+    +'<div id="um_wL"><label for="um_ngoL">NGO</label><select id="um_ngoL" class="fld">'+umNgoOpts(clusterOf(x),T('— choose —','— પસંદ કરો —'))+'</select>'
+    +'<label for="um_rt">'+T('Reports to','કોને રિપોર્ટ કરે')+'</label>'+(mine.length?'<div class="um-hint">'+mine.length+' '+T(mine.length===1?'leader reports to this person, so they report to nobody.':'leaders report to this person, so they report to nobody.','લીડર આમને રિપોર્ટ કરે છે, તેથી તેઓ કોઈને રિપોર્ટ કરતા નથી.')+'</div>':'<select id="um_rt" class="fld">'+opt('',T('Nobody','કોઈને નહીં'),!x.reportsTo)+heads.map(function(y){return opt(escA(y.id),escA(y.name),y.id===x.reportsTo);}).join('')+'</select>')
+    +'<details class="um-more"'+(some?' open':'')+'><summary>'+T('Extra access','વધારાની પરવાનગી')+(some?' ('+some+')':'')+'</summary><div class="um-hint">'+T('Most leaders need nothing here. They always see their own teachers.','મોટા ભાગના લીડરને આની જરૂર નથી. પોતાના શિક્ષકો તો તેમને દેખાય જ છે.')+'</div>'
+    +'<label>'+T('Can also see the teachers of','આમના શિક્ષકો પણ જોઈ શકે')+'</label>'+umChecks('um_see',others.map(function(y){return [y.id,y.name];}),function(id){return (x.seesAlso||[]).indexOf(id)>-1;})
+    +'<label>'+T('Can also see the diary of','આમની ડાયરી પણ જોઈ શકે')+'</label>'+umChecks('um_mon',others.map(function(y){return [y.id,y.name];}),function(id){return (x.monitorsTLs||[]).indexOf(id)>-1;})
+    +'<label>'+T('Can see everyone in these NGOs','આ NGO ના બધાને જોઈ શકે')+'</label>'+umChecks('um_ov',ngoActive().map(function(n){return [n.code,n.code];}),function(c){return ov.indexOf(bridgeNorm(c))>-1;})+'</details></div>'
+    +(self?'':'<label for="um_act">'+T('Login','લોગિન')+'</label><select id="um_act" class="fld" onchange="umShow()">'+opt('1',T('Working','ચાલુ'),act)+opt('0',T('Stopped — cannot log in','બંધ — લોગિન નહીં થાય'),!act)+'</select>')
+    +'<div id="um_wH" class="um-hand"><label for="um_to">'+umTeam(x.id).length+' '+T(umTeam(x.id).length===1?'teacher is under this leader. Who should take them?':'teachers are under this leader. Who should take them?','શિક્ષકો આ લીડર હેઠળ છે. તેમને કોણ સંભાળશે?')+'</label><select id="um_to" class="fld">'+umLeadOpts('',x.id,T('— choose —','— પસંદ કરો —'))+'</select></div>'
+    +'<div id="umErr" class="um-err" role="alert" style="display:none"></div>'
+    +'<button type="button" class="btn block" id="umSaveBtn" style="margin-top:16px" onclick="umSave()">'+T('Save','સાચવો')+'</button>'
+    +'<div class="um-hint" style="text-align:center">'+T('Nothing changes until you press Save.','સાચવો દબાવ્યા વગર કંઈ બદલાશે નહીં.')+'</div></div>'
+    +(muCanReset(x)?'<div class="card"><h3>'+T('Password','પાસવર્ડ')+'</h3><button type="button" class="btn ghost block" onclick="umPw()">'+T('Change password','પાસવર્ડ બદલો')+'</button></div>':'');}
+function umPw(){if(DIRTY){toast(T('Save your changes first','પહેલા ફેરફાર સાચવો'));return;}muChangePw(UM.id);}
+function umNow(x){var r=document.getElementById('um_role'),a=document.getElementById('um_act');return {role:r?r.value:x.role,active:a?a.value==='1':x.active!==false};}
+/* Shows only the questions that apply to the role and status chosen right now. */
+function umShow(){var x=u(UM.id);if(UM.view!=='edit'||!x||!document.getElementById('umForm'))return;var n=umNow(x);
+  var vis=function(id,on){var e=document.getElementById(id);if(e)e.style.display=on?'':'none';};
+  vis('um_wT',n.role==='Teacher');vis('um_wL',n.role==='TL');vis('um_wH',umLosesTeam(x,n));}
+function umLosesTeam(x,n){return x.role==='TL'&&(n.role!=='TL'||!n.active)&&umTeam(x.id).length>0;}
+function umFail(m){var e=document.getElementById('umErr');if(!e){toast(m);return;}e.textContent=m;e.style.display=m?'':'none';if(m)try{e.scrollIntoView({block:'center'});}catch(_e){}}
+function umLock(on){var f=document.getElementById('umForm'),b=document.getElementById('umSaveBtn');
+  if(f)f.querySelectorAll('input,select,button').forEach(function(e){e.disabled=on;});
+  if(b){if(!b.dataset.t)b.dataset.t=b.textContent;b.textContent=on?T('Saving…','સચવાય છે…'):b.dataset.t;}}
+function umErrText(e){var c=String((e&&e.code)||'');
+  return c==='permission-denied'?T('The server refused this change. Nothing was changed. Log out, log in again and retry.','સર્વરે આ ફેરફાર સ્વીકાર્યો નથી. કંઈ બદલાયું નથી. લોગ આઉટ કરી ફરી લોગિન કરો અને ફરી પ્રયત્ન કરો.')
+    :c==='resource-exhausted'?T("Today's free server limit is used up. Nothing was changed. Try tomorrow.",'આજની સર્વર મર્યાદા પૂરી થઈ. કંઈ બદલાયું નથી. કાલે પ્રયત્ન કરો.')
+    :T('Could not save. Nothing was changed.','સાચવી શકાયું નહીં. કંઈ બદલાયું નથી.')+(c?' ('+c+')':'');}
+/* One batch: every record is written or none is. ops = [{x:person, p:the fields to change}]. */
+function umWrite(ops){var b=FS.batch(),now=Date.now();
+  ops.forEach(function(o){var x=o.x,p=o.p,g=function(k){return p[k]!==undefined?p[k]:x[k];};
+    var d={id:x.id,name:g('name')||'',role:g('role'),phone:x.phone||'',tl:g('tl')||'',cluster:g('cluster')||'',active:g('active')!==false,updatedAt:now};
+    for(var k in p)d[k]=p[k];
+    b.set(FS.collection('appusers').doc(x.id),d,{merge:true});
+    /* usermap is what the security rules read, so it moves in the same batch */
+    if(x.phone&&(o.isNew||p.role!==undefined||p.tl!==undefined))b.set(FS.collection('usermap').doc(x.phone),{appId:x.id,role:d.role,tl:d.tl},{merge:true});});
+  return syncTrack(b.commit());}
+function umTicked(n){return [].slice.call(document.querySelectorAll('input[name="'+n+'"]:checked')).map(function(e){return e.value;});}
+function umSame(a,b){return (a||[]).slice().sort().join('|')===(b||[]).slice().sort().join('|');}
+/* Ticks this page did not show (a stopped leader, a retired NGO) are kept, not dropped. */
+function umKeep(old,shown,ticked){return (old||[]).filter(function(v){return shown.indexOf(v)<0;}).concat(ticked);}
+function umSave(){if(MU_BUSY)return;var x=u(UM.id);if(!x)return;umFail('');
+  var n=umNow(x),p={},ask=[],name=(val('um_name')||'').replace(/\s+/g,' ').trim();
+  if(!name){umFail(T('Enter the name','નામ લખો'));return;}
+  if(name!==x.name)p.name=name;
+  if(n.role!==x.role)p.role=n.role;
+  if(n.active!==(x.active!==false))p.active=n.active;
+  if(n.role==='Teacher'){var tl=val('um_tl')||'',L=tl?u(tl):null;
+    if(n.active&&(!L||L.role!=='TL'||L.active===false)){umFail(T('Choose a team leader who is working','ચાલુ હોય તેવા ટીમ લીડર પસંદ કરો'));return;}
+    if(tl!==(x.tl||''))p.tl=tl;
+    if((val('um_ngoT')||'')!==(x.cluster||''))p.cluster=val('um_ngoT')||'';}
+  if(n.role==='TL'){var c=val('um_ngoL')||'';
+    if(n.active&&!c){umFail(T('Choose an NGO for this team leader','આ ટીમ લીડર માટે NGO પસંદ કરો'));return;}
+    if(c!==clusterOf(x)||(p.role&&c!==(x.cluster||'')))p.cluster=c;
+    var rt=document.getElementById('um_rt');if(rt&&rt.value!==(x.reportsTo||''))p.reportsTo=rt.value;
+    var ids=umLeaders(x.id).map(function(y){return y.id;}),codes=ngoActive().map(function(y){return y.code;});
+    var a=umKeep(x.seesAlso,ids,umTicked('um_see')),m=umKeep(x.monitorsTLs,ids,umTicked('um_mon'));
+    var tk=umTicked('um_ov'),o=(x.oversees||[]).filter(function(v){return !codes.some(function(k){return bridgeNorm(k)===bridgeNorm(v);});}).concat(tk);
+    if(!umSame(a,x.seesAlso))p.seesAlso=a;if(!umSame(m,x.monitorsTLs))p.monitorsTLs=m;if(!umSame(o.map(bridgeNorm),(x.oversees||[]).map(bridgeNorm)))p.oversees=o;}
+  var ops=[];
+  if(x.role==='TL'&&(n.role!=='TL'||!n.active)){
+    if(umLosesTeam(x,n)){var to=val('um_to')||'',H=u(to);if(!H){umFail(T('Choose who should take their teachers','તેમના શિક્ષકોને કોણ સંભાળશે તે પસંદ કરો'));return;}
+      var team=umTeam(x.id);team.forEach(function(t){ops.push({x:t,p:{tl:to}});});
+      ask.push(team.length+' '+T(team.length===1?'teacher will move to':'teachers will move to','શિક્ષકો જશે —')+' '+H.name);}
+    reportsOf(x.id).forEach(function(id){ops.push({x:u(id),p:{reportsTo:''}});ask.push(u(id).name+' '+T('will report to nobody','કોઈને રિપોર્ટ નહીં કરે'));});
+    if(x.reportsTo)p.reportsTo='';}
+  if(!Object.keys(p).length&&!ops.length){DIRTY=false;toast(T('Nothing was changed','કંઈ બદલાયું નથી'));umGo('list');return;}
+  if(p.role)ask.unshift(x.name+': '+umRole(x.role)+' → '+umRole(p.role)+(p.role==='PM'?'\n'+T('A PM can see and change everything.','PM બધું જોઈ અને બદલી શકે છે.'):''));
+  if(p.active===false)ask.unshift(x.name+' '+T('will not be able to log in. Their diaries are kept.','લોગિન કરી શકશે નહીં. તેમની ડાયરી સચવાયેલી રહેશે.'));
+  if(p.name&&x.role==='TL'){var k=bridgeNorm(x.name),nb=(DB.bridgeMarks||[]).filter(function(b){return b&&bridgeNorm(b.head||'')===k;}).length;
+    if(nb&&bridgeNorm(name)!==k)ask.push(nb+' '+T('bridge course schools are linked to the old name. This leader may stop seeing them.','બ્રિજ કોર્સની શાળાઓ જૂના નામ સાથે જોડાયેલી છે. આ લીડરને તે દેખાતી બંધ થઈ શકે.'));}
+  if(ops.length>240){umFail(T('Too many teachers to move in one go. Use Import teachers to move some of them first.','એકસાથે ઘણા શિક્ષકો છે. પહેલા ઇમ્પોર્ટથી થોડા ખસેડો.'));return;}
+  if(ask.length&&!confirm(ask.join('\n\n')+'\n\n'+T('Go ahead?','આગળ વધવું?')))return;
+  if(!FS||navigator.onLine===false){umFail(T('No internet. Nothing was changed. Try again when you are online.','ઇન્ટરનેટ નથી. કંઈ બદલાયું નથી. ઇન્ટરનેટ આવે ત્યારે ફરી પ્રયત્ન કરો.'));return;}
+  ops.push({x:x,p:p});MU_BUSY=true;umLock(true);
+  var slow=setTimeout(function(){umFail(T('Still waiting for the internet. Keep the app open.','ઇન્ટરનેટની રાહ જોવાય છે. એપ ખુલ્લી રાખો.'));},8000);
+  var here=function(){return SEL==='users'&&UM.view==='edit'&&UM.id===x.id;};
+  umWrite(ops).then(function(){clearTimeout(slow);MU_BUSY=false;
+    ops.forEach(function(o){var y=u(o.x.id)||o.x;for(var k in o.p)y[k]=o.p[k];});save();
+    toast(T('Saved','સચવાયું')+' ✓');
+    if(here()){DIRTY=false;UM.view='list';renderAll();umTop(UM.top);}else renderSoon();
+  },function(e){clearTimeout(slow);MU_BUSY=false;if(here()){umLock(false);umFail(umErrText(e));}else toast(umErrText(e));});}
+/* ---- add one person ---- */
+function umAdd(){return umBack()+'<div class="dhead"><div class="dh-name">'+T('Add a person','નવી વ્યક્તિ ઉમેરો')+'</div></div><div class="card" id="umForm">'
+    +'<label for="mu_name">'+T('Name','નામ')+'</label><input id="mu_name" class="fld" maxlength="80" autocomplete="off">'
+    +'<label for="mu_phone">'+T('Mobile number','મોબાઇલ નંબર')+'</label><input id="mu_phone" class="fld" inputmode="numeric" autocomplete="off">'
+    +'<label for="mu_role">'+T('Role','ભૂમિકા')+'</label><select id="mu_role" class="fld" onchange="umAddShow()">'+['Teacher','TL','PM'].map(function(r){return '<option value="'+r+'">'+umRole(r)+'</option>';}).join('')+'</select>'
+    +'<div id="mu_wT"><label for="mu_tl">'+T('Team leader','ટીમ લીડર')+'</label><select id="mu_tl" class="fld">'+umLeadOpts('','',T('— choose —','— પસંદ કરો —'))+'</select>'
+    +'<label for="mu_ngoT">NGO</label><select id="mu_ngoT" class="fld">'+umNgoOpts('',T('Same as team leader','ટીમ લીડર પ્રમાણે'))+'</select></div>'
+    +'<div id="mu_wL" style="display:none"><label for="mu_ngoL">NGO</label><select id="mu_ngoL" class="fld">'+umNgoOpts('',T('— choose —','— પસંદ કરો —'))+'</select></div>'
+    +'<label for="mu_pw">'+T('First password (optional)','પહેલો પાસવર્ડ (વૈકલ્પિક)')+'</label><input id="mu_pw" class="fld" autocomplete="off" placeholder="'+T('Blank = last 4 digits of the mobile','ખાલી = મોબાઇલના છેલ્લા 4 અંક')+'">'
+    +'<div id="umErr" class="um-err" role="alert" style="display:none"></div><button type="button" class="btn block" id="umSaveBtn" style="margin-top:16px" onclick="muAdd()">'+T('Add','ઉમેરો')+'</button></div>';}
+function umAddShow(){var r=val('mu_role');[['mu_wT','Teacher'],['mu_wL','TL']].forEach(function(o){var e=document.getElementById(o[0]);if(e)e.style.display=r===o[1]?'':'none';});}
+function umAddedCard(){var a=UM.added;if(!a)return '';
+  return '<div class="card" style="border-left:3px solid var(--gG-tx)"><div style="font-weight:800">'+escA(a.name)+' '+T('was added','ઉમેરાયા')+' ✓</div><div style="margin-top:6px;font-size:14px">'+T('Mobile','મોબાઇલ')+': <b>'+escA(a.phone)+'</b><br>'+T('Password','પાસવર્ડ')+': <b>'+escA(a.pw)+'</b></div>'
+    +'<div class="um-hint">'+T('Tell them this now. It is not shown again.','તેમને હમણાં જ જણાવો. ફરી દેખાશે નહીં.')+'</div><button type="button" class="btn ghost block" style="margin-top:9px" onclick="UM.added=null;renderDetail()">'+T('Done','પૂર્ણ')+'</button></div>';}
+function muAdd(){if(MU_BUSY)return;umFail('');
+  var name=(val('mu_name')||'').replace(/\s+/g,' ').trim(),phone=(val('mu_phone')||'').replace(/[^0-9]/g,''),role=val('mu_role')||'Teacher';
+  if(phone.length===12&&phone.slice(0,2)==='91')phone=phone.slice(2);if(phone.length===11&&phone.charAt(0)==='0')phone=phone.slice(1);
+  if(!name){umFail(T('Enter the name','નામ લખો'));return;}
+  if(!/^[6-9][0-9]{9}$/.test(phone)){umFail(T('Enter a correct 10-digit mobile number','સાચો 10 અંકનો મોબાઇલ નંબર લખો'));return;}
+  var dup=DB.users.filter(function(x){return x.phone===phone;})[0];
+  if(dup){umFail(T('This number already belongs to','આ નંબર પહેલેથી છે —')+' '+dup.name+(dup.active===false?' ('+T('stopped — open their page to start them again','બંધ — ફરી ચાલુ કરવા તેમનું પેજ ખોલો')+')':''));return;}
+  var obj={id:(role==='Teacher'?'tch_':role==='TL'?'tl_':'pm_')+phone,name:name,role:role,phone:phone,active:true};
+  if(role==='Teacher'){obj.tl=val('mu_tl')||'';if(!obj.tl){umFail(T('Choose their team leader','તેમના ટીમ લીડર પસંદ કરો'));return;}if(val('mu_ngoT'))obj.cluster=val('mu_ngoT');}
+  if(role==='TL'){obj.cluster=val('mu_ngoL')||'';if(!obj.cluster){umFail(T('Choose an NGO for this team leader','આ ટીમ લીડર માટે NGO પસંદ કરો'));return;}}
+  var cpw=(val('mu_pw')||'').trim();if(cpw&&cpw.length<6){umFail(T('Password must be at least 6 characters','પાસવર્ડ ઓછામાં ઓછા 6 અક્ષર'));return;}
+  if(!FS||navigator.onLine===false){umFail(T('No internet — cannot add users right now','ઇન્ટરનેટ નથી — હમણાં યુઝર ઉમેરી શકાતો નથી'));return;}
+  if(role==='PM'&&!confirm(name+': '+T('A PM can see and change everything.','PM બધું જોઈ અને બદલી શકે છે.')+'\n\n'+T('Go ahead?','આગળ વધવું?')))return;
+  MU_BUSY=true;umLock(true);
+  muCreateUser(obj,cpw||('krsf'+phone.slice(-4))).then(function(){MU_BUSY=false;
+    UM.added={name:name,phone:phone,pw:cpw||phone.slice(-4)};toast(T('Added','ઉમેરાયા')+' ✓');
+    if(SEL==='users'&&UM.view==='add'){DIRTY=false;UM.view='list';renderAll();umTop(0);}else renderSoon();
+  },function(err){MU_BUSY=false;umLock(false);umFail(muErrText(err));});}
+/* ---- one task for many people ---- */
+function umBulk(){
+  var tls=umLeaders(),tch=DB.users.filter(function(x){return x.role==='Teacher'&&x.active!==false;}).sort(umByName),all=tls.concat(tch),n=Object.keys(BULK_SEL).length;
+  var grp=function(l,us){var ids=us.map(function(x){return x.id;}),on=ids.length>0&&ids.every(function(id){return BULK_SEL[id];});
+    return '<button type="button" class="chip '+(on?'on':'')+'" data-ids="'+escA(JSON.stringify(ids))+'" onclick="bulkSelectGroup(JSON.parse(this.dataset.ids),'+(!on)+')">'+escA(l)+'</button>';};
+  var cl=[...new Set(all.map(clusterOf).filter(Boolean))].sort();
+  return umBack()+'<div class="dhead"><div class="dh-name">'+T('Give a task to many','ઘણાને કાર્ય આપો')+'</div></div><div class="card">'
+    +'<label style="margin-top:0" for="bulk_text">'+T('Task','કાર્ય')+'</label><textarea id="bulk_text" placeholder="'+T('What should they do?','તેમણે શું કરવાનું છે?')+'" style="min-height:64px"></textarea>'
+    +'<label for="bulk_due">'+T('Finish by','ક્યાં સુધીમાં')+'</label><input type="date" id="bulk_due" value="'+addDays(realToday(),5)+'">'
+    +'<label>'+T('Who','કોને')+'</label><div class="chips" style="margin-bottom:8px">'+grp(T('All team leaders','બધા ટીમ લીડર'),tls)+grp(T('All teachers','બધા શિક્ષકો'),tch)+cl.map(function(c){return grp(c,all.filter(function(x){return clusterOf(x)===c;}));}).join('')+'</div>'
+    +'<div id="bulk_list" class="um-checks" style="max-height:300px">'+all.map(function(x){var c=clusterOf(x);return '<label><input type="checkbox" '+(BULK_SEL[x.id]?'checked':'')+' data-id="'+escA(x.id)+'" onclick="toggleBulkSel(this.dataset.id)"> <span>'+escA(x.name)+' <span class="muted" style="font-weight:400">'+umRole(x.role)+(c?' · '+escA(c):'')+'</span></span></label>';}).join('')+'</div>'
+    +'<button type="button" class="btn block" style="margin-top:14px" '+(n?'':'disabled')+' onclick="submitBulkAssign()">'+T('Give task to','કાર્ય આપો —')+' '+n+' '+(n===1?T('person','વ્યક્તિ'):T('people','લોકો'))+'</button></div>';}
+/* Ticking a name redraws the page; the task text, date and place in the list must survive it. */
+function bulkRedraw(){var t=val('bulk_text')||'',d=val('bulk_due'),l=document.getElementById('bulk_list'),y=l?l.scrollTop:0,top=umTop();
+  renderDetail();var a=document.getElementById('bulk_text'),b=document.getElementById('bulk_due');if(a)a.value=t;if(b&&d)b.value=d;
+  l=document.getElementById('bulk_list');if(l)l.scrollTop=y;umTop(top);DIRTY=!!t.trim()||Object.keys(BULK_SEL).length>0;}
+function detailUsers(){
+  var v=UM.view;
+  if(v==='edit'){setTimeout(umShow,0);return umEdit();}
+  if(v==='add')return umAdd();
+  if(v==='import')return umBack()+impCard();
+  if(v==='ngos')return umBack()+ngoCard();
+  if(v==='bulk')return umBulk();
+  return umList();}
+function submitBulkAssign(){var text=(document.getElementById('bulk_text')||{}).value||'';text=text.trim();var due=(document.getElementById('bulk_due')||{}).value||addDays(realToday(),5);var ids=Object.keys(BULK_SEL);if(!text||!ids.length){toast(T('Select people and enter a task','લોકો પસંદ કરો અને કાર્ય લખો'));return;}ids.forEach(function(id){assignTeacherTask(id,text,due);});toast(T('Task assigned to','કાર્ય સોંપ્યું')+' '+ids.length+' '+T('people','લોકો')+' ✓');BULK_SEL={};DIRTY=false;UM.view='list';renderDetail();umTop(0);}
 var MU_BUSY=false;
 /* ---- changing somebody's password from Manage users --------------------------------
    Firebase only ever lets a SIGNED-IN person change their own password, and a web page must
@@ -2812,7 +2974,6 @@ function muResetCard(){
     +(short?('<div class="muted" style="font-size:12px;margin-top:5px">'+T('At login they can type just these 4 digits','\u0ab2\u0acb\u0a97\u0abf\u0aa8\u0aae\u0abe\u0a82 \u0aab\u0a95\u0acd\u0a24 \u0a86 4 \u0a85\u0a82\u0a95 \u0ab2\u0a96\u0ac7 \u0aa4\u0acb \u0a9a\u0abe\u0ab2\u0ab6\u0ac7')+': <b>'+escA(last4)+'</b></div>'):'')
     +'<div class="muted" style="font-size:12px;margin-top:6px">'+T('Tell them this now. It is not shown again.','\u0aa4\u0ac7\u0aae\u0aa8\u0ac7 \u0ab9\u0aae\u0aa3\u0abe\u0a82 \u0a9c \u0a9c\u0aa3\u0abe\u0ab5\u0acb. \u0aab\u0ab0\u0ac0 \u0aa6\u0ac7\u0a96\u0abe\u0ab6\u0ac7 \u0aa8\u0ab9\u0ac0\u0a82.')+'</div>'
     +'<button class="btn ghost block" style="margin-top:9px" onclick="muResetClear()">'+T('Done','\u0aaa\u0ac2\u0ab0\u0acd\u0aa3')+'</button></div>';}
-function muAdd(){var name=(val('mu_name')||'').trim();var phone=(val('mu_phone')||'').trim();var role=val('mu_role')||'Teacher';if(!name){toast(T('Enter name','નામ લખો'));return;}var okp=phone.length===10;for(var i=0;i<phone.length;i++){if(phone[i]<'0'||phone[i]>'9')okp=false;}if(!okp){toast(T('Enter a valid 10-digit mobile','સાચો 10 અંકનો નંબર લખો'));return;}if(DB.users.find(function(x){return x.phone===phone;})){toast(T('This number already exists','આ નંબર પહેલેથી છે'));return;}var id=(role==='Teacher'?'tch_':role==='TL'?'tl_':'pm_')+phone;var obj={id:id,name:name,role:role,phone:phone,active:true};if(role==='Teacher')obj.tl=val('mu_tl')||'';if(role==='TL')obj.cluster=(val('mu_cluster')||'').trim();var cpw=(val('mu_pw')||'').trim();if(cpw&&cpw.length<6){toast(T('Password must be at least 6 characters','પાસવર્ડ ઓછામાં ઓછા 6 અક્ષર'));return;}var pw=cpw||('krsf'+phone.slice(-4));if(MU_BUSY)return;if(!FS){toast(T('No internet — cannot add users right now','ઇન્ટરનેટ નથી — હમણાં યુઝર ઉમેરી શકાતો નથી'));return;}MU_BUSY=true;muCreateUser(obj,pw).then(function(){MU_BUSY=false;toast(T('User added','યુઝર ઉમેરાયો')+' ✓');SEL='users';renderAll();},function(err){MU_BUSY=false;toast(muErrText(err));});}
 /* ---- creating one account, in ONE place ----
    The bulk import calls exactly this, so the two paths cannot drift apart on what a user
    record holds or which collections it lands in. The account is created on a SECONDARY
@@ -2825,17 +2986,20 @@ function muCreateUser(obj,pw){
   if(!FS)return Promise.reject({code:'auth/network-request-failed'});
   var sec;try{sec=firebase.initializeApp(firebaseConfig,'mku');}catch(e){sec=firebase.app('mku');}
   var sa=sec.auth();
-  return sa.createUserWithEmailAndPassword(obj.phone+'@krsf-field.app',pw)
-    .then(function(){return sa.signOut().catch(function(){});})
-    .then(function(){
-      DB.users.push(obj);save();
-      obj.updatedAt=Date.now();FS.collection('appusers').doc(obj.id).set(obj);
-      FS.collection('usermap').doc(obj.phone).set({appId:obj.id,role:obj.role,tl:obj.tl||''});
-      return obj;});}
+  var out=function(){return sa.signOut().catch(function(){});};
+  /* v10.1: the two records go in one batch and are waited for. If the server refuses them the
+     new login is deleted again - otherwise the number would be taken by a login with no person
+     behind it, and could never be added. */
+  return sa.createUserWithEmailAndPassword(obj.phone+'@krsf-field.app',pw).then(function(){
+    var w=umWrite([{x:obj,p:obj,isNew:true}]);
+    return Promise.race([w,new Promise(function(ok){setTimeout(ok,15000);})]).then(out,function(e){
+      var me=sa.currentUser;return (me?me.delete().catch(function(){}):Promise.resolve()).then(out).then(function(){throw e;});});
+  }).then(function(){DB.users.push(obj);save();return obj;});}
 function muErrText(err){var c=err&&err.code;
   return (c==='auth/email-already-in-use')?T('This number already has an account','આ નંબરનું એકાઉન્ટ પહેલેથી છે')
     :(c==='auth/network-request-failed')?T('No internet — user not added','ઇન્ટરનેટ નથી — યુઝર ઉમેરાયો નથી')
     :(c==='auth/weak-password')?T('Password too weak (min 6 characters)','પાસવર્ડ ખૂબ નબળો')
+    :(c==='permission-denied'||c==='resource-exhausted')?umErrText(err)
     :T('Could not add user — not saved','યુઝર ઉમેરાયો નથી');}
 function muReassign(id,tlid,quiet){var x=u(id);if(!x)return false;if(x.tl===tlid)return false;x.tl=tlid;save();if(FS){FS.collection('appusers').doc(id).set({id:id,name:x.name,role:x.role,phone:x.phone,tl:tlid,cluster:x.cluster||'',active:x.active!==false,updatedAt:Date.now()},{merge:true});FS.collection('usermap').doc(x.phone).set({appId:id,role:x.role,tl:tlid},{merge:true});}
   /* Quiet is for the bulk path - twenty-eight toasts and re-renders would be all anybody saw. */
@@ -2854,10 +3018,6 @@ function muSetCluster(id,v,quiet){var x=u(id);if(!x||(x.role!=='TL'&&x.role!=='T
      be the only thing anybody saw. The caller renders once at the end instead. */
   if(!quiet){toast(T('Cluster updated','ક્લસ્ટર બદલ્યું')+' ✓');renderAll();}
   return true;}
-function muSetRole(id,role){var x=u(id);if(!x)return;x.role=role;if(role==='TL'&&!x.cluster){x.cluster=(prompt('Cluster code — e.g. SVT / KCT / JCT / Dahod / GST')||'').trim();}save();if(FS){FS.collection('appusers').doc(id).set({id:id,name:x.name,role:role,phone:x.phone,tl:x.tl||'',cluster:x.cluster||'',active:x.active!==false,updatedAt:Date.now()},{merge:true});FS.collection('usermap').doc(x.phone).set({appId:id,role:role,tl:x.tl||''},{merge:true});}toast(T('Role updated','ભૂમિકા બદલી')+' ✓');renderAll();}
-function muSetSeesAlso(tlid,otherTlid,on){var x=u(tlid);if(!x)return;var set=(x.seesAlso||[]).slice();var i=set.indexOf(otherTlid);if(on&&i===-1)set.push(otherTlid);if(!on&&i>-1)set.splice(i,1);x.seesAlso=set;save();if(FS)FS.collection('appusers').doc(tlid).set({id:tlid,name:x.name,role:x.role,phone:x.phone,tl:x.tl||'',cluster:x.cluster||'',active:x.active!==false,seesAlso:set,updatedAt:Date.now()},{merge:true});toast(T('Updated','બદલ્યું')+' ✓');renderAll();}
-function muSetMonitorsTL(tlid,otherTlid,on){var x=u(tlid);if(!x)return;var set=(x.monitorsTLs||[]).slice();var i=set.indexOf(otherTlid);if(on&&i===-1)set.push(otherTlid);if(!on&&i>-1)set.splice(i,1);x.monitorsTLs=set;save();if(FS)FS.collection('appusers').doc(tlid).set({id:tlid,name:x.name,role:x.role,phone:x.phone,tl:x.tl||'',cluster:x.cluster||'',active:x.active!==false,monitorsTLs:set,updatedAt:Date.now()},{merge:true});toast(T('Updated','બદલ્યું')+' ✓');renderAll();}
-function muSetActive(id,act){var x=u(id);if(!x)return;x.active=act;save();if(FS){FS.collection('appusers').doc(id).set({id:id,name:x.name,role:x.role,phone:x.phone,tl:x.tl||'',cluster:x.cluster||'',active:act,updatedAt:Date.now()},{merge:true});}toast(act?(T('Activated','ચાલુ')+' ✓'):(T('Deactivated','બંધ')+' ✓'));renderAll();}
 /* ---- Attendance export ----
    One row per person per working day, which is the shape Excel can actually filter and
    pivot; a column-per-day grid can only ever be filtered by person. Built on the same
@@ -4346,12 +4506,11 @@ function detailMyTeachers(){
 }
 function toggleTeacherTask(id){TASK_OPEN_FOR=(TASK_OPEN_FOR===id)?null:id;renderDetail();}
 function toggleTeacherRow(id){if(TEACHER_OPEN===id){TEACHER_OPEN=null;}else{TEACHER_OPEN=id;TASK_OPEN_FOR=null;}renderDetail();}
-function toggleBulkAssign(){BULK_OPEN=!BULK_OPEN;BULK_SEL={};renderDetail();}
 function flagTeacher(id){var x=u(id);if(!x)return;x.flagged=!x.flagged;if(x.flagged)x.gflag=false;save();if(FS)FS.collection('appusers').doc(id).set({flagged:x.flagged,gflag:!!x.gflag,updatedAt:Date.now()},{merge:true});toast(x.flagged?T('Red flag — under observation','લાલ ફ્લેગ — અવલોકન હેઠળ'):T('Flag removed','ફ્લેગ હટાવ્યું'));renderAll();}
 /* green flag = good performer (teachers AND TLs). Mutually exclusive with the red flag. */
 function gflagUser(id){var x=u(id);if(!x)return;x.gflag=!x.gflag;if(x.gflag)x.flagged=false;save();if(FS)FS.collection('appusers').doc(id).set({flagged:!!x.flagged,gflag:x.gflag,updatedAt:Date.now()},{merge:true});toast(x.gflag?T('Green flag — good performer ✓','ગ્રીન ફ્લેગ — સારું કામ ✓'):T('Green flag removed','ગ્રીન ફ્લેગ હટાવ્યો'));renderAll();}
-function toggleBulkSel(id){if(BULK_SEL[id]){delete BULK_SEL[id];}else{BULK_SEL[id]=true;}renderDetail();}
-function bulkSelectGroup(ids,on){ids.forEach(function(id){if(on){BULK_SEL[id]=true;}else{delete BULK_SEL[id];}});renderDetail();}
+function toggleBulkSel(id){if(BULK_SEL[id]){delete BULK_SEL[id];}else{BULK_SEL[id]=true;}bulkRedraw();}
+function bulkSelectGroup(ids,on){ids.forEach(function(id){if(on){BULK_SEL[id]=true;}else{delete BULK_SEL[id];}});bulkRedraw();}
 /* Unique per recipient AND per call, so a synchronous bulk loop cannot collide. The counter
    alone is not enough - it resets when the page reloads - so the timestamp stays as well. */
 var TASK_SEQ=0;
